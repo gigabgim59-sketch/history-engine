@@ -1,6 +1,6 @@
 # 서재 작업 규칙 (이 저장소를 붙인 모든 대화에 적용)
 
-이 저장소는 역사 서가(`gigabgim59-sketch/history-all`)에 올리는 책들의 원본, 엔진, 기록이다. 원칙은 `LIBRARY.md`(헌장), 작업 순서는 세 스킬 `library-plan`·`library-write`·`library-publish`, 열린 결함은 `DEFECTS.md`에 있다. 작업을 시작하기 전에 `LIBRARY.md`와 관련 스킬을 읽는다.
+이 저장소는 서가(`gigabgim59-sketch/history-all`)에 올리는 책들의 원본, 엔진, 기록이다. 원칙은 `LIBRARY.md`(헌장), 작업 순서는 세 스킬 `library-plan`·`library-write`·`library-publish`, 열린 결함은 `DEFECTS.md`에 있다. 작업을 시작하기 전에 `LIBRARY.md`와 관련 스킬을 읽는다.
 
 ## 지금 할 일 (2026-11-21 사용자 결정)
 - **새 책 『통계적 추론의 쟁점』.** `library-plan` 스킬대로 구성 질답부터 한다. 출발점은 `review/rehearsal/r4_통계적추론_계획.md`다. 리허설이 지적한 세 문제를 먼저 질답으로 정한다: 엔진이 이 책에 맞는가, 역사 서가와 어떤 관계인가, 수식·계산을 어떻게 검증하는가. 구성이 확정되기 전에는 본문을 쓰지 않는다.

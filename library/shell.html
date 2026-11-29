@@ -73,6 +73,33 @@ h2 small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:.4rem}
 .how div>b{display:block;margin-bottom:.15rem}
 .how p{margin:0;color:var(--muted)}
 .tbtn{position:absolute;top:1rem;right:16px}
+/* 고르기: 묶음 탭·찾기·보기 */
+.pick{position:sticky;top:0;z-index:5;background:var(--bg);padding:.7rem 0 .55rem;margin-top:1.2rem;border-bottom:1px solid var(--line)}
+.pick[hidden]{display:none}
+.ptop{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem}
+#q{flex:1;min-width:0;font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:.45rem 1rem}
+.vw{background:var(--surface)}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.1rem 0 .15rem;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.28rem .85rem;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);white-space:nowrap}
+.tabs button small{font-weight:500;margin-left:.3rem}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.none{color:var(--muted);text-align:center;padding:2rem 0}.none[hidden]{display:none}
+#shelves.js h2{margin-top:1.6rem}
+#shelves.js h2:first-child{border-top:0;padding-top:0;margin-top:1.3rem}
+.strata{max-width:calc(100% - 60px)}.strata i{flex:0 1 10px;min-width:3px}
+.rows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .rt{flex:1;min-width:0;display:flex;gap:.75rem;text-decoration:none;color:var(--ink)}
+.row .sw{flex:none;width:6px;border-radius:3px;background:var(--c)}
+.row .rt b{display:block;font-size:1.05rem;line-height:1.35}
+.row .rt small{display:block;color:var(--muted);font-size:.85rem;line-height:1.45}
+.row .rt:hover b{text-decoration:underline;text-decoration-color:var(--c)}
+.row .meta{flex:none;font-size:.78rem;color:var(--c);font-weight:700;white-space:nowrap;text-align:right}
+.row .ra{flex:none;display:flex;gap:.35rem}
+.btn.sm{min-height:2.1rem;padding:.2rem .8rem;font-size:.82rem}
+@media (max-width:640px){.row{flex-wrap:wrap;gap:.45rem .6rem}.row .rt{flex:1 1 100%}.row .meta{text-align:left;padding-left:calc(6px + .75rem)}.row .ra{margin-left:auto}}
 .libtop{position:relative;max-width:1080px;margin:0 auto}
 footer{color:var(--muted);font-size:.8rem;text-align:center;padding:2rem 16px 0}
 /* 책 보기 */
@@ -109,6 +136,14 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:2rem 16px 0}
   <p class="lede">__LEDE__</p>
   <a class="cont" id="cont" href="#" hidden></a>
  </section>
+ <div class="pick" id="pick" hidden>
+  <div class="ptop">
+   <input id="q" type="search" placeholder="제목·시대·주제로 찾기" aria-label="책 찾기" autocomplete="off">
+   <div class="seg vw" role="group" aria-label="보기"><button type="button" data-w="list">목록</button><button type="button" data-w="card">카드</button></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="묶음"></div>
+ </div>
+ <p class="none" id="none" hidden>찾는 책이 없습니다. 다른 말로 찾거나 ‘전체’를 고르세요.</p>
  <div id="shelves">__SHELVES__</div>
  <h2>이 파일을 쓰는 법</h2>
  <div class="how">
@@ -120,7 +155,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:2rem 16px 0}
 </div>
 <div id="view" hidden>
  <div class="vbar">
-  <button class="back" id="back" type="button" aria-label="서재로 돌아가기">← <span>서재</span></button>
+  <button class="back" id="back" type="button" aria-label="서가로 돌아가기">← <span>서가</span></button>
   <div class="vt" id="vt"></div>
   <div class="seg" role="group" aria-label="본문과 읽는 법"><button type="button" data-v="i">본문</button><button type="button" data-v="g">읽는 법</button></div>
   <select id="sw" aria-label="다른 책으로"></select>
@@ -141,12 +176,33 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('lib-'+k))}catch(
 (function(){const t=store.get('theme');if(t)document.documentElement.dataset.theme=t;
  $('#theme').onclick=()=>{const dark=matchMedia('(prefers-color-scheme: dark)').matches;const cur=document.documentElement.dataset.theme||(dark?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n);};})();
 // 서가
-function shelves(){
- const groups=[...new Set(META.map(b=>b.grp))];
- if(!$('#shelves').children.length)$('#shelves').innerHTML=groups.map(g=>`<h2>${esc(g)}<small>${META.filter(b=>b.grp===g).length}권</small></h2><div class="grid">${META.filter(b=>b.grp===g).map(b=>`
-  <article class="card" style="--c:${COL[b.id]}"><div class="span">${esc(b.span)}</div><h3>${esc(b.t)}</h3><p class="s">${esc(b.sub)}</p><p class="d">${esc(b.desc)}</p>
+// 묶음 탭·찾기·보기(목록/카드). 고른 묶음과 보기는 이 기기에만 기억한다.
+const GROUPS=[...new Set(META.map(b=>b.grp))];
+const pk={g:store.get('grp'),w:store.get('view')||'list',q:''};
+if(pk.g&&!GROUPS.includes(pk.g))pk.g=null;
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
+const card=b=>`<article class="card" style="--c:${COL[b.id]}"><div class="span">${esc(b.span)}</div><h3>${esc(b.t)}</h3><p class="s">${esc(b.sub)}</p><p class="d">${esc(b.desc)}</p>
   <div class="chips"><span>${b.parts}부</span><span>${b.ev}장</span>${b.guide?'<span>읽는 법 포함</span>':''}</div>
-  <div class="acts"><a class="btn pri" href="#${b.id}.i">읽기</a>${b.guide?`<a class="btn" href="#${b.id}.g">읽는 법</a>`:''}${PDF[b.id]?`<a class="btn" href="${PDF[b.id]}" download title="줄글만 담은 A4 인쇄본">PDF</a>`:''}</div></article>`).join('')}</div>`).join('');
+  <div class="acts"><a class="btn pri" href="#${b.id}.i">읽기</a>${b.guide?`<a class="btn" href="#${b.id}.g">읽는 법</a>`:''}${PDF[b.id]?`<a class="btn" href="${PDF[b.id]}" download title="줄글만 담은 A4 인쇄본">PDF</a>`:''}</div></article>`;
+const row=b=>`<li class="row" style="--c:${COL[b.id]}"><a class="rt" href="#${b.id}.i" title="${esc(b.desc)}" tabindex="-1"><span class="sw"></span><span><b>${esc(b.t)}</b><small>${esc(b.sub)}</small></span></a>
+  <span class="meta">${esc(b.span)}<br>${b.parts}부 · ${b.ev}장</span>
+  <span class="ra"><a class="btn sm pri" href="#${b.id}.i">읽기</a>${b.guide?`<a class="btn sm" href="#${b.id}.g">읽는 법</a>`:''}${PDF[b.id]?`<a class="btn sm" href="${PDF[b.id]}" download title="줄글만 담은 A4 인쇄본">PDF</a>`:''}</span></li>`;
+function render(){
+ const q=norm(pk.q);
+ const hit=b=>(!pk.g||b.grp===pk.g)&&(!q||norm(b.t+b.sub+b.desc+b.span+b.grp).includes(q));
+ const shown=META.filter(hit);
+ $('#tabs').innerHTML=`<button type="button" role="tab" aria-selected="${!pk.g}" class="${pk.g?'':'on'}" data-g="">전체<small>${META.length}</small></button>`+
+  GROUPS.map(g=>`<button type="button" role="tab" aria-selected="${pk.g===g}" class="${pk.g===g?'on':''}" data-g="${esc(g)}">${esc(g)}<small>${META.filter(b=>b.grp===g).length}</small></button>`).join('');
+ $('#tabs').querySelectorAll('button').forEach(x=>x.onclick=()=>{pk.g=x.dataset.g||null;store.set('grp',pk.g);render();const p=$('#pick');if(p.getBoundingClientRect().top<0||scrollY>p.offsetTop)scrollTo({top:p.offsetTop});x.scrollIntoView({block:'nearest',inline:'nearest'});});
+ document.querySelectorAll('.vw button').forEach(x=>{x.classList.toggle('on',x.dataset.w===pk.w);x.onclick=()=>{pk.w=x.dataset.w;store.set('view',pk.w);render();};});
+ const sh=$('#shelves');sh.classList.add('js');
+ sh.innerHTML=GROUPS.filter(g=>shown.some(b=>b.grp===g)).map(g=>{const bs=shown.filter(b=>b.grp===g);
+  return `<h2>${esc(g)}<small>${bs.length}권</small></h2>`+(pk.w==='card'?`<div class="grid">${bs.map(card).join('')}</div>`:`<ul class="rows">${bs.map(row).join('')}</ul>`);}).join('');
+ $('#none').hidden=shown.length>0;
+}
+let picked=false;
+function shelves(){
+ if(!picked){picked=true;$('#pick').hidden=false;const qi=$('#q');qi.oninput=()=>{pk.q=qi.value;render();};render();}
  const last=store.get('last');const c=$('#cont');
  if(last&&M[last.id]){c.hidden=false;c.href='#'+last.h;c.style.setProperty('--c',COL[last.id]);c.innerHTML=`마지막에 펼친 책 <b>${esc(M[last.id].t)}</b><span>이어 펼치기 →</span>`;}
 }
