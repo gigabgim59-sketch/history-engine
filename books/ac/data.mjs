@@ -2,7 +2,7 @@
 export const META = {
  title:'미국 교회사',
  sub:'국교 없는 나라의 교회, 1607–2020년대',
- span:'1607–2022',
+ span:'1607–2025',
  eyebrow:'제임스타운의 국교회에서 갈라지는 교단들까지: 60장으로 읽는 미국의 교회들',
  pfx:'ac',
  draft:false,

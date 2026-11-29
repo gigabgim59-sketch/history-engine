@@ -1,6 +1,6 @@
 # 미국 교회사 (ac) — 진행 상태
 
-- **상태: 집필 완료, 출간 전 (2026-11-29).** 본문 60장, 맺음, 머리말 확정(`draft:false`), 서지 174종·장별 근거, A4 인쇄본까지. 독립 검수는 폐지(LIBRARY U10). (2026-11-28, library-plan 질답 3회차, 사용자 지시 "본문 작성은 나중에 한다. 그전의 작업까지만 완전히 확정하자").
+- **상태: 출간 2026-11-29, history-all 커밋 975166a** (index.html·pdf/미국교회사_A4.pdf만, 사용자 지시 “서가에 올리기” 뒤). 이전 상태: 집필 완료(2026-11-29). 본문 60장, 맺음, 머리말 확정(`draft:false`), 서지 174종·장별 근거, A4 인쇄본까지. 독립 검수는 폐지(LIBRARY U10). (2026-11-28, library-plan 질답 3회차, 사용자 지시 "본문 작성은 나중에 한다. 그전의 작업까지만 완전히 확정하자").
 - SPEC: `books/ac/SPEC.md` (6부 60장: 사건 48 · ◆교단·운동 12, 약 20만 자).
 - 작업 환경: 사용자 PC(Windows) 세션. 이 세션은 th·tq를 같은 환경(휴대용 Node, Python, Playwright, poppler, Noto Serif CJK)에서 빌드·출간했다.
 
@@ -42,7 +42,7 @@
   - ◆: 약 26문단 + 표 1 + 말 3. 갈림(주요 난제와 비판)은 3문단으로 둔다.
 
 ## 다음 할 일
-1. 출간(library-publish): 결과를 사용자에게 보고하고 확인을 받은 뒤, 이번에 만든 HTML과 A4 PDF만 history-all에 올린다. 서가 카드(library/books.json)에 pdf를 등록한다.
+1. 출간 끝. 서가 카드는 ‘아메리카’ 묶음(자유의 제국 다음). 책 사이 검사(xcheck)에서 이 책이 걸린 연도 엇갈림 1건(『애틀랜틱 먼슬리』 1860 ph / 1862 ac)은 서로 다른 호의 글이라 오탐이다.
 2. 출간 전에 하면 좋은 일(사용자 판단): UNVERIFIED의 기억 기반 사실과 서지를 도서관 목록·웹으로 대조한다. 인쇄본의 거의 빈 쪽 2개(71쪽, 182쪽)를 조인다.
 2. 부마다 tools/rows.mjs에 인물을 더하고 `node tools/people.mjs && node build.mjs && node tools/people.mjs at && node build.mjs`로 행적을 뽑는다. 용어는 `node tools/terms.mjs`.
 3. 서지(books.mjs)는 웹으로 서지를 확인할 수 있을 때 한꺼번에 채운다(SPEC 서지 후보는 UNVERIFIED).
