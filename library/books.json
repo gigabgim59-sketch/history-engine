@@ -36,13 +36,12 @@
    "grp": "유라시아와 유럽",
    "ev": 120,
    "parts": 5,
-   "guide": true,
+   "guide": false,
    "color": "#7b3f78",
    "colorDark": "#c98ac5",
    "pdf": "기원과계승그리고재창조_A4.pdf",
    "source": "books/eu",
    "html": "books/eu/dist/eurasia.html",
-   "guideHtml": "library/build/eu.guide.html",
    "print": "books/eu/print/book_a4.pdf"
   },
   {
@@ -71,13 +70,12 @@
    "grp": "유라시아와 유럽",
    "ev": 60,
    "parts": 6,
-   "guide": true,
+   "guide": false,
    "color": "#3a5a9c",
    "colorDark": "#8fa9e6",
    "pdf": "공화국의탄생_A4.pdf",
    "source": "books/rp",
    "html": "books/rp/dist/index.html",
-   "guideHtml": "library/build/rp.guide.html",
    "print": "books/rp/print/book_a4.pdf"
   },
   {
@@ -157,13 +155,12 @@
    "grp": "유라시아와 유럽",
    "ev": 99,
    "parts": 8,
-   "guide": true,
+   "guide": false,
    "color": "#b0283f",
    "colorDark": "#f0899a",
    "pdf": "깃발이내려지기까지_A4.pdf",
    "source": "books/su",
    "html": "books/su/dist/index.html",
-   "guideHtml": "library/build/su.guide.html",
    "print": "books/su/print/book_a4.pdf"
   },
   {
@@ -260,13 +257,12 @@
    "grp": "동아시아",
    "ev": 60,
    "parts": 6,
-   "guide": true,
+   "guide": false,
    "color": "#a0372b",
    "colorDark": "#ec8577",
    "pdf": "천하에서국가로_A4.pdf",
    "source": "books/cn",
    "html": "books/cn/dist/index.html",
-   "guideHtml": "library/build/cn.guide.html",
    "print": "books/cn/print/book_a4.pdf"
   },
   {
@@ -329,13 +325,12 @@
    "grp": "동아시아",
    "ev": 60,
    "parts": 6,
-   "guide": true,
+   "guide": false,
    "color": "#9a6a1c",
    "colorDark": "#d9a650",
    "pdf": "제국의길_A4.pdf",
    "source": "books/jp",
    "html": "books/jp/dist/index.html",
-   "guideHtml": "library/build/jp.guide.html",
    "print": "books/jp/print/book_a4.pdf"
   },
   {
@@ -347,13 +342,12 @@
    "grp": "동아시아",
    "ev": 70,
    "parts": 7,
-   "guide": true,
+   "guide": false,
    "color": "#2f6f8f",
    "colorDark": "#7fb6d3",
    "pdf": "잃어버린것과얻은것_A4.pdf",
    "source": "books/pw",
    "html": "books/pw/dist/index.html",
-   "guideHtml": "library/build/pw.guide.html",
    "print": "books/pw/print/book_a4.pdf"
   },
   {
