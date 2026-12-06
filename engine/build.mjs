@@ -67,6 +67,16 @@ for(const p of Object.values(PARTX))if(p)JSON.stringify(p).replace(/\[\[(\w+)\]\
 for(const k of Object.keys(AXCH))if(!ids.has(k))err.push('axch '+k);
 for(const m of GROUP_CH)for(const [gid,l] of Object.entries(m)){if(!D.GROUPS.find(x=>x.id===gid))err.push('group '+gid);l.forEach(([c,a])=>{if(!ids.has(c))err.push('gch '+c);if(!D.AXES.find(x=>x.id===a))err.push('gax '+a);});}
 if(CONCL)JSON.stringify(CONCL).replace(/\[\[(\w+)\]\]/g,(m,x)=>{if(!ids.has(x))err.push('conclref '+x);});
+// 책 사이 참조(DEFECTS E-27): 본문 [[np:n24]]과 장 칸 xr:[['np','n24']]을 서가 목록(library/xref.json, library/xref.mjs가 만든다)으로 검사한다
+const XREF={};{const xs=[];const add=(b,c,w)=>xs.push([b,c,w]);
+ const scan=(v,w)=>JSON.stringify(v).replace(/\[\[([a-z]{2}):(\w+)\]\]/g,(m,b,c)=>{add(b,c,w);return m;});
+ Object.entries(BODY).forEach(([k,v])=>scan(v,k));Object.values(PARTX).forEach(p=>p&&scan(p,'part'));if(CONCL)scan(CONCL,'concl');
+ EVENTS.forEach(e=>(e.xr||[]).forEach(([b,c])=>add(b,c,e.id+'.xr')));
+ if(xs.length){const XP=META.xrefPath||'../../library/xref.json';
+  if(!fs.existsSync(XP)){console.error('책 사이 참조가 있는데 '+XP+'가 없다. 저장소 뿌리에서 node library/xref.mjs');process.exit(1);}
+  const X=JSON.parse(fs.readFileSync(XP,'utf8'));
+  for(const [b,c,w] of xs){if(b===META.pfx){err.push('xref 자기 책 '+w+' '+b+':'+c);continue;}if(!X[b]||!X[b].ch[c]){err.push('xref 없음 '+w+' '+b+':'+c);continue;}
+   (XREF[b]=XREF[b]||{t:X[b].t,ch:{}}).ch[c]=X[b].ch[c];}}}
 EVENTS.forEach(e=>{if(!e.kd)e.kd='ev';});
 if(D.KINDS)EVENTS.forEach(e=>{if(!D.KINDS.find(k=>k[0]===e.kd))err.push('kd '+e.id);});
 if(err.length){console.error(err);process.exit(1);}
@@ -89,7 +99,7 @@ const lineage=(LN.LINEAGE||[]).map(l=>({...l,b:LNB[l.id]||null}));
 const DATA={meta:META,why:WHY,concl:CONCL,body:BODY,W:g.W,H:g.H,land:g.land,grat:g.grat,borders:g.borders,prov:g.prov,rivers:g.rivers,lakes:g.lakes,
  regions,seas,people,facts:FACTS,pdeny:PDENY,axes:D.AXES,engines:D.ENGINES,parts,events,groups,books:BOOKS,terms:TERMS,tcats:TCATS,lineage,lcats:LN.LCATS||[],
  threads:(D.THREADS||[]).map(t=>({...t,ev:(THREAD_EV||{})[t.id]||[]})),ports:[],leases:[],kinds:D.KINDS||null,sloth:D.SLOTH||null,econ:ECON,
- linkk:LINKK,whyk:LINKK?WHYK:null};
+ linkk:LINKK,whyk:LINKK?WHYK:null,xref:Object.keys(XREF).length?XREF:null};
 
 // 수식(DEFECTS E-16): 본문의 $…$(줄 안)·$$…$$(문단 하나)를 빌드할 때 MathML로 바꿔 DATA.math에 둔다. 외부 CDN도 실행 중 렌더러도 없다
 {const spans=new Map();const walk=v=>{if(typeof v==='string')mathSpans(v).forEach(([d,t])=>spans.set(d+':'+t,[d,t]));else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);};
@@ -101,7 +111,8 @@ const DATA={meta:META,why:WHY,concl:CONCL,body:BODY,W:g.W,H:g.H,land:g.land,grat
 
 // 장 머리 분량 표시: 등급별 실제 중앙값(100자 반올림). 손으로 적지 않는다(LIBRARY U8)
 {const SL2=v=>typeof v==='string'?plain(v).length:Array.isArray(v)?v.reduce((a,x)=>a+SL2(x),0):0;const L=Object.fromEntries(Object.entries(BODY).map(([k,v])=>[k,SL2(Object.values(v))]));const by={};
- EVENTS.forEach(e=>{if(L[e.id])(by[e.w]=by[e.w]||[]).push(L[e.id]);});
+ const LENK=META.len||{},wk=e=>LENK[e.kd]?e.w+':'+e.kd:String(e.w); // E-23: 장 종류 분량이 따로 있으면 따로 센다
+ EVENTS.forEach(e=>{if(L[e.id])(by[wk(e)]=by[wk(e)]||[]).push(L[e.id]);});
  const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor((b.length-1)/2)];};
  DATA.meta.wl=Object.fromEntries(Object.entries(by).map(([w,a])=>[w,'약 '+(Math.round(med(a)/100)*100).toLocaleString('en-US')+'자']));
  DATA.meta.lenStat=Object.fromEntries(Object.entries(by).map(([w,a])=>[w,{n:a.length,min:Math.min(...a),med:med(a),max:Math.max(...a)}]));}

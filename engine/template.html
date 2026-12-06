@@ -566,6 +566,8 @@ const ECOL=e=>pc(e.p);
 const UN=(DATA.meta&&DATA.meta.unitn)||null,UNW=UN||'사건'; // 장 단위 이름(E-20)
 const PHN=UN?'부 머리':'배경',PHL=UN?'이 부의 물음':'이 시대의 큰 그림';
 const WN={1:'핵심',2:'주요',3:'보조'},WL=(DATA.meta&&DATA.meta.wl)||WLC;
+// 분량 표시 열쇠(DEFECTS E-23): META.len에 장 종류(kd) 분량이 따로 있으면 '등급:종류'로 따로 센다
+const WK=e=>(DATA.meta&&DATA.meta.len&&DATA.meta.len[e.kd]&&WL[e.w+':'+e.kd]!=null)?e.w+':'+e.kd:e.w;
 const KN=Object.fromEntries((DATA.kinds||[]).map(k=>[k[0],k[1]]));const KM={ev:'사',eco:'경',cul:'문',air:'공',th:'상'};
 const SLOTH=DATA.sloth||{}; // 장 종류별 절 이름: data.mjs의 SLOTH
 const kdBadge=e=>e.kd&&KN[e.kd]?`<span class="kd kd-${e.kd}">${esc(KN[e.kd])} 장</span>`:'';
@@ -578,7 +580,14 @@ const markRead=id=>{if(!READ[id]){READ[id]=Date.now();store.set('read',READ);}};
 // ── 용어 자동 연결: 한 덩어리 글에서 용어마다 처음 한 번만
 const TERM_RE=new RegExp('('+[...DATA.terms.map(t=>t[0]),...Object.keys(PN)].filter(t=>!/[()]/.test(t)).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
 const TDEF=Object.fromEntries(DATA.terms);
-function rich(text){return linky(text.replace(/\[\[(\w+)\]\]/g,'\u0001$1\u0002')).replace(/\u0001(\w+)\u0002/g,(m,id)=>E[id]?`<a class="ref" href="#/e/${id}">(${E[id].no}장)</a>`:'');}
+// 책 사이 참조(DEFECTS E-27): [[np:n24]] → 서가의 다른 책 장. DATA.xref={책:{t,ch:{장:[번호,제목]}}}. 서가 안에서는 embed_tail이 'shelf:' 링크를 셸에 넘긴다
+const XR=DATA.xref||{};
+const xrOk=(b,c)=>XR[b]&&XR[b].ch&&XR[b].ch[c];
+const xrA=(b,c,full)=>{if(!xrOk(b,c))return '';const [no,t]=XR[b].ch[c];return `<a class="ref xref" href="shelf:${b}#/e/${c}" title="${esc('『'+XR[b].t+'』 제'+no+'장 「'+t+'」')}">${full?esc('『'+XR[b].t+'』 제'+no+'장 「'+t+'」'):esc('(『'+XR[b].t+'』 '+no+'장)')}</a>`;};
+function rich(text){return linky(text.replace(/\[\[([a-z]{2}):(\w+)\]\]/g,'\u0005$1:$2\u0006').replace(/\[\[(\w+)\]\]/g,'\u0001$1\u0002')).replace(/\u0001(\w+)\u0002/g,(m,id)=>E[id]?`<a class="ref" href="#/e/${id}">(${E[id].no}장)</a>`:'').replace(/\u0005(\w+):(\w+)\u0006/g,(m,b,c)=>xrA(b,c,false));}
+document.addEventListener('click',ev=>{const a=ev.target&&ev.target.closest&&ev.target.closest('a[href^="shelf:"]');if(!a)return;ev.preventDefault();
+ let n=document.getElementById('xrnote');if(!n){n=document.createElement('div');n.id='xrnote';n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);max-width:min(92vw,30rem);background:var(--ink);color:var(--surface);padding:.6rem .9rem;border-radius:8px;font-size:.9rem;z-index:99;box-shadow:0 4px 18px rgba(0,0,0,.25)';document.body.appendChild(n);}
+ n.textContent=(a.getAttribute('title')||'')+' — 역사 서가에서 이 책을 펼치면 누를 때 그 장이 열립니다.';n.hidden=false;clearTimeout(n._t);n._t=setTimeout(()=>{n.hidden=true;},4200);});
 const HG=/[가-힣]/;
 // 짧은 용어 뒤에 붙은 말이 조사(들)로만 이루어지고 거기서 낱말이 끝날 때만 연결 (샤를마뉴·업적·알리가르 같은 경우를 걸러 냄)
 const PTC=/^(?:으로서|으로써|으로|로서|로써|에서|에게서|에게|한테|까지|부터|처럼|보다|마다|조차|이나|이라는|이라|라는|이었다|이었|이며|이고|이자|이다|였다|였|에는|은|는|이|가|을|를|의|에|와|과|로|도|만|들|께|라|란|인)+(?![가-힣])/;
@@ -659,7 +668,7 @@ function viewHome(){
   ${DATA.kinds?`<h2 class="sh">장의 종류</h2><table class="tbl"><tbody>${DATA.kinds.map(([k,n,d])=>`<tr><th style="width:8rem"><span class="kd kd-${k}">${esc(n)} 장</span></th><td>${esc(d)} · ${DATA.events.filter(e=>e.kd===k).length}개</td></tr>`).join('')}</tbody></table>`:''}
   <h2 class="sh">중요도와 분량</h2>
   <p class="lede">${M.wnote?esc(M.wnote):'모든 사건에 같은 지면을 나누지 않습니다. 정치·경제·생활·문화·세계의 여러 축을 한꺼번에 바꾸었거나 뒤의 사건을 여럿 낳은 사건을 핵심으로 두고 가장 길게 씁니다.'}</p>
-  <table class="tbl"><tbody>${[1,2,3].filter(w=>DATA.events.some(e=>e.w===w)).map(w=>`<tr><th style="width:7rem"><span class="wt w${w}">${WN[w]}</span></th><td>본문 ${WL[w]||'—'} · ${DATA.events.filter(e=>e.w===w).length}개</td></tr>`).join('')}</tbody></table>
+  <table class="tbl"><tbody>${[...new Set(DATA.events.map(e=>String(WK(e))))].sort().map(k=>{const [w,kd]=k.split(':'),L=DATA.events.filter(e=>String(WK(e))===k);return `<tr><th style="width:7rem"><span class="wt w${w}">${kd&&KN[kd]?esc(KN[kd]):WN[w]}</span></th><td>본문 ${WL[k]||'—'} · ${L.length}개</td></tr>`;}).join('')}</tbody></table>
   <h2 class="sh">차례</h2>
   ${DATA.parts.map(p=>`<section class="part"><h3><span class="pbar" style="background:${pc(p.id)}"></span>${esc(p.no)} ${esc(p.t)}<em>${esc(p.y)}</em></h3>
    <ol class="clist"><li><a href="#/p/${p.id}"><span class="n">序</span><span class="t">${PHN}: ${PHL}</span></a></li>
@@ -726,7 +735,7 @@ function viewEvent0(id,rid){
      ${pts.slice(1).map(q=>dot(q,false)).join('')}${dot(e,true)}
      <text x="${e.mx}" y="${e.my-16*k}" font-size="${11*k}" font-weight="700" fill="var(--ink)" text-anchor="middle" stroke="var(--sea)" stroke-width="${3*k}" paint-order="stroke">${esc(e.pl[0])}</text></svg>`;})();
   main.innerHTML=`<article class="col">${tr?trailBar(e,rid,tr):''}<header class="chead"><p class="eyebrow">${esc(p.no)} ${esc(p.t)}</p>
-   <h1><span class="cn">제${e.no}장</span>${esc(e.t)}</h1><p class="period">${esc(e.y)}${HASV.map&&e.pl[0]?' · '+esc(e.pl[0]):''}</p><div class="chips">${kdBadge(e)}${regChips(e)}<span class="wt w${e.w}" style="margin-left:0">${WN[e.w]}${WL[e.w]?` · 분량 ${WL[e.w]}`:""}</span></div>${e.g&&e.g.length?`<p class="gori"><span class="lb">${esc(DATA.meta.gl||"고리")}</span>${e.g.map(k=>{const en=DATA.engines.find(x=>x[0]===k);return en?`<span class="gch g-${k}" title="${esc(en[2])}">${esc(en[1])}</span>`:'';}).join('<span class="ga">→</span>')}</p>`:''}</header>
+   <h1><span class="cn">제${e.no}장</span>${esc(e.t)}</h1><p class="period">${esc(e.y)}${HASV.map&&e.pl[0]?' · '+esc(e.pl[0]):''}</p><div class="chips">${kdBadge(e)}${regChips(e)}<span class="wt w${e.w}" style="margin-left:0">${WN[e.w]}${WL[WK(e)]?` · 분량 ${WL[WK(e)]}`:""}</span></div>${e.g&&e.g.length?`<p class="gori"><span class="lb">${esc(DATA.meta.gl||"고리")}</span>${e.g.map(k=>{const en=DATA.engines.find(x=>x[0]===k);return en?`<span class="gch g-${k}" title="${esc(en[2])}">${esc(en[1])}</span>`:'';}).join('<span class="ga">→</span>')}</p>`:''}</header>
    <p class="q">${esc(e.q)}</p>
    <section class="keys"><p class="lbl">이 장의 핵심</p><p>${linky(e.s)}</p></section>
    ${BD('안내')?`<section class="keys guide"><p class="lbl">먼저 알아 둘 것</p><div class="rh">${rhHtml(BD('안내'))}</div></section>`:''}
@@ -746,6 +755,7 @@ function viewEvent0(id,rid){
     <div><p class="lbl">${LKN?LKN.pvH:'앞선 고리 (원인)'}</p><ul>${e.pv.length?whyList(e.pv,x=>why(x,id),x=>lkChip(x,id)):'<li class="note">이 책의 범위에서는 출발점입니다.</li>'}</ul></div>
     <div><p class="lbl">${LKN?LKN.nxH:'다음 고리 (영향)'}</p><ul>${e.nx.length?whyList(e.nx,x=>why(id,x),x=>lkChip(id,x)):`<li class="note">${LKN?LKN.end:'이 책의 범위에서는 이어지는 사건을 따로 두지 않았습니다.'}</li>`}</ul></div></div>${lkLegend()}
     <div class="go"><a class="pill" href="#/net/${id}">연결망에서 보기</a>${HASV.lanes?`<a class="pill" href="#/lanes/${id}">연표에서 보기</a>`:''}${HASV.map?`<a class="pill" href="#/map/${id}">지도에서 보기</a>`:''}</div></section>
+   ${(e.xr||[]).filter(([b,c])=>xrOk(b,c)).length?`<section class="slot"><h2>서가에서 이어 읽기</h2><ul class="xrl">${e.xr.filter(([b,c])=>xrOk(b,c)).map(([b,c])=>`<li>${xrA(b,c,true)}</li>`).join('')}</ul><p class="note">이 장과 겹치는 사건을 서가의 다른 책이 더 자세히 다룹니다. 역사 서가에서 펼쳤을 때 누르면 그 장이 열립니다.</p></section>`:''}
    ${e.bk.length||DRAFT?`<section class="slot"><h2>근거 도서</h2>${e.bk.length?`<table class="tbl"><tbody>${e.bk.map(([b,ch])=>`<tr><td><a href="#/books/${b}">${btitle(B[b])}</a></td><td>${esc(ch)}</td></tr>`).join('')}</tbody></table>`:todo(`본문을 쓸 때 기댄 책과 그 부분을 적는다.`)}</section>`:''}
    ${tr?trailNav(e,rid,tr):`<nav class="pn">${prev&&prev.p===e.p?`<a class="prev" href="#/e/${prev.id}"><small>이전</small>${prev.no}. ${esc(prev.t)}</a>`:`<a class="prev" href="#/p/${e.p}"><small>이전</small>${esc(p.no)} 배경</a>`}
    ${next?(next.p===e.p?`<a class="next" href="#/e/${next.id}"><small>다음</small>${next.no}. ${esc(next.t)}</a>`:`<a class="next" href="#/p/${next.p}"><small>다음</small>${esc(P[next.p].no)} ${esc(P[next.p].t)}</a>`):`<a class="next" href="#/end"><small>다음</small>맺음</a>`}</nav>`}</article>`;

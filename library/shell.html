@@ -195,6 +195,7 @@ function go(st,push){const h=st?enc(st):location.pathname+location.search;if(pus
 addEventListener('popstate',()=>show(parse(location.hash)));
 addEventListener('hashchange',()=>{const st=parse(location.hash);if(!st||!cur||st.id!==cur.id||st.v!==cur.v)show(st);});
 addEventListener('message',e=>{const m=e.data;if(!m||!m.lib||!cur||!ifr||e.source!==ifr.contentWindow)return;
+ if(m.xgo){if(M[m.xgo.id])go({id:m.xgo.id,v:'i',inner:m.xgo.hash||''},true);else toast('이 서가에 없는 책입니다.');return;} // 책 사이 참조(E-27)
  if(m.go){if(m.go==='g'&&!M[cur.id].guide){toast('이 책에는 읽는 법이 따로 없습니다.');return;}go({id:cur.id,v:m.go,inner:m.hash||''},true);return;}
  if(typeof m.hash==='string'){cur={...cur,inner:m.hash};history.replaceState(null,'',enc(cur));store.set('last',{id:cur.id,h:enc(cur).slice(1)});}});
 $('#back').onclick=()=>go(null,true);
