@@ -1,0 +1,60 @@
+de01 napoleon:나폴레옹, franz2:프란츠 2세, montgelas:막시밀리안 폰 몽겔라스, reitzenstein:지기스문트 폰 라이첸슈타인, dalberg:카를 테오도어 폰 달베르크, stein:카를 폼 슈타인, hegel:게오르크 빌헬름 프리드리히 헤겔
+de02 montgelas:막시밀리안 폰 몽겔라스, reitzenstein:지기스문트 폰 라이첸슈타인, napoleon:나폴레옹, rotteck:카를 폰 로테크, welcker:카를 테오도어 벨커
+de03 scharnhorst:게르하르트 폰 샤른호르스트, gneisenau:나이트하르트 폰 그나이제나우, napoleon:나폴레옹, fw3:프리드리히 빌헬름 3세, stein:카를 폼 슈타인, hardenberg:카를 아우구스트 폰 하르덴베르크, humboldt:빌헬름 폰 훔볼트, fichte:요한 고틀리프 피히테, schleiermacher:프리드리히 슐라이어마허, mendelssohn:모제스 멘델스존
+de04 fichte:요한 고틀리프 피히테, napoleon:나폴레옹, schleiermacher:프리드리히 슐라이어마허, jahn:프리드리히 루트비히 얀, lassalle:페르디난트 라살
+de05 novalis:노발리스, awschlegel:아우구스트 빌헬름 슐레겔, fschlegel:프리드리히 슐레겔, hardenberg:카를 아우구스트 폰 하르덴베르크, fichte:요한 고틀리프 피히테, napoleon:나폴레옹, jgrimm:야코프 그림, jahn:프리드리히 루트비히 얀, arndt:에른스트 모리츠 아른트, metternich:클레멘스 폰 메테르니히
+de06 arndt:에른스트 모리츠 아른트, napoleon:나폴레옹, stein:카를 폼 슈타인, humboldt:빌헬름 폰 훔볼트, metternich:클레멘스 폰 메테르니히, fw3:프리드리히 빌헬름 3세
+de07 jahn:프리드리히 루트비히 얀, arndt:에른스트 모리츠 아른트, meinecke:프리드리히 마이네케, napoleon:나폴레옹, stein:카를 폼 슈타인, rochau:루트비히 아우구스트 폰 로하우, hegel:게오르크 빌헬름 프리드리히 헤겔
+de08 sand:카를 루트비히 잔트, kotzebue:아우구스트 폰 코체부, metternich:클레멘스 폰 메테르니히, napoleon:나폴레옹, haller:카를 루트비히 폰 할러, jahn:프리드리히 루트비히 얀, arndt:에른스트 모리츠 아른트
+de09 hegel:게오르크 빌헬름 프리드리히 헤겔, fichte:요한 고틀리프 피히테, hardenberg:카를 아우구스트 폰 하르덴베르크, schleiermacher:프리드리히 슐라이어마허, haller:카를 루트비히 폰 할러, marx:카를 마르크스, napoleon:나폴레옹, dfstrauss:다비트 프리드리히 슈트라우스, fw4:프리드리히 빌헬름 4세, heine:하인리히 하이네
+de10 haller:카를 루트비히 폰 할러, gerlach:루트비히 폰 게를라흐, stahl:프리드리히 율리우스 슈탈, metternich:클레멘스 폰 메테르니히, bismarck:오토 폰 비스마르크, hitler:아돌프 히틀러, hegel:게오르크 빌헬름 프리드리히 헤겔, fw4:프리드리히 빌헬름 4세
+de11 list:프리드리히 리스트, bismarck:오토 폰 비스마르크, metternich:클레멘스 폰 메테르니히
+de12 siebenpfeiffer:필리프 야코프 지벤파이퍼, napoleon:나폴레옹, jgawirth:요한 게오르크 아우구스트 비르트
+de13 dfstrauss:다비트 프리드리히 슈트라우스, hegel:게오르크 빌헬름 프리드리히 헤겔, feuerbach:루트비히 포이어바흐, marx:카를 마르크스, engels:프리드리히 엥겔스, fw4:프리드리히 빌헬름 4세, nietzsche:프리드리히 니체
+de14 dahlmann:프리드리히 크리스토프 달만, gervinus:게오르크 고트프리트 게르비누스, weber:막스 베버, jgrimm:야코프 그림
+de15 rotteck:카를 폰 로테크, welcker:카를 테오도어 벨커, humboldt:빌헬름 폰 훔볼트, stein:카를 폼 슈타인, hardenberg:카를 아우구스트 폰 하르덴베르크, dahlmann:프리드리히 크리스토프 달만, hecker:프리드리히 헤커, rochau:루트비히 아우구스트 폰 로하우, bismarck:오토 폰 비스마르크, naumann:프리드리히 나우만, preuss:후고 프로이스, weber:막스 베버, stresemann:구스타프 슈트레제만
+de16 heine:하인리히 하이네, marx:카를 마르크스, fw4:프리드리히 빌헬름 4세
+de17 metternich:클레멘스 폰 메테르니히, hecker:프리드리히 헤커, fw4:프리드리히 빌헬름 4세, bismarck:오토 폰 비스마르크
+de18 fw4:프리드리히 빌헬름 4세, jgrimm:야코프 그림, dahlmann:프리드리히 크리스토프 달만, blum:로베르트 블룸, riesser:가브리엘 리서, rwagner:리하르트 바그너
+de19 marx:카를 마르크스, engels:프리드리히 엥겔스, hegel:게오르크 빌헬름 프리드리히 헤겔, lassalle:페르디난트 라살
+de20 schurz:카를 슈르츠, hecker:프리드리히 헤커, fw4:프리드리히 빌헬름 4세
+de21 rochau:루트비히 아우구스트 폰 로하우, droysen:요한 구스타프 드로이젠, sybel:하인리히 폰 지벨, treitschke:하인리히 폰 트라이치케, bismarck:오토 폰 비스마르크
+de22 ketteler:빌헬름 에마누엘 폰 케텔러, windthorst:루트비히 빈트호르스트, erzberger:마티아스 에르츠베르거, hitler:아돌프 히틀러, bismarck:오토 폰 비스마르크, kaas:루트비히 카스
+de23 bismarck:오토 폰 비스마르크, lassalle:페르디난트 라살, gerlach:루트비히 폰 게를라흐, bebel:아우구스트 베벨, wliebknecht:빌헬름 리프크네히트, wilhelm1:빌헬름 1세
+de24 bismarck:오토 폰 비스마르크, moltke:헬무트 폰 몰트케, treitschke:하인리히 폰 트라이치케, windthorst:루트비히 빈트호르스트
+de25 rudwagner:루돌프 바그너, vogt:카를 포크트, buechner:루트비히 뷔히너, moleschott:야코프 몰레스호트
+de26 napoleon:나폴레옹, wilhelm1:빌헬름 1세, luxemburg:로자 룩셈부르크, bismarck:오토 폰 비스마르크, moltke:헬무트 폰 몰트케, bebel:아우구스트 베벨, wliebknecht:빌헬름 리프크네히트, treitschke:하인리히 폰 트라이치케, nietzsche:프리드리히 니체
+de27 bismarck:오토 폰 비스마르크
+de28 bismarck:오토 폰 비스마르크, lasker:에두아르트 라스커, windthorst:루트비히 빈트호르스트, ketteler:빌헬름 에마누엘 폰 케텔러
+de29 bismarck:오토 폰 비스마르크, lasker:에두아르트 라스커, bamberger:루트비히 밤베르거
+de30 stoecker:아돌프 슈퇴커, treitschke:하인리히 폰 트라이치케, cohen:헤르만 코헨, lazarus:모리츠 라자루스, bamberger:루트비히 밤베르거, mommsen:테오도어 몸젠, bismarck:오토 폰 비스마르크, droysen:요한 구스타프 드로이젠
+de31 bismarck:오토 폰 비스마르크, bebel:아우구스트 베벨, schmoller:구스타프 슈몰러, ketteler:빌헬름 에마누엘 폰 케텔러, wilhelm1:빌헬름 1세, wliebknecht:빌헬름 리프크네히트, wilhelm2:빌헬름 2세
+de32 bebel:아우구스트 베벨, marx:카를 마르크스, kautsky:카를 카우츠키, bernstein:에두아르트 베른슈타인, lassalle:페르디난트 라살, engels:프리드리히 엥겔스, luxemburg:로자 룩셈부르크, hegel:게오르크 빌헬름 프리드리히 헤겔, wliebknecht:빌헬름 리프크네히트, kliebknecht:카를 리프크네히트
+de33 nietzsche:프리드리히 니체, rwagner:리하르트 바그너, dfstrauss:다비트 프리드리히 슈트라우스
+de34 bismarck:오토 폰 비스마르크, bamberger:루트비히 밤베르거
+de35 wilhelm1:빌헬름 1세, wilhelm2:빌헬름 2세, bismarck:오토 폰 비스마르크, caprivi:레오 폰 카프리비, windthorst:루트비히 빈트호르스트
+de36 mendelssohn:모제스 멘델스존, heine:하인리히 하이네, riesser:가브리엘 리서, lasker:에두아르트 라스커, bamberger:루트비히 밤베르거, lazarus:모리츠 라자루스, cohen:헤르만 코헨, rathenau:발터 라테나우, herzl:테오도어 헤르츨, hegel:게오르크 빌헬름 프리드리히 헤겔
+de37 buelow:베른하르트 폰 뷜로, tirpitz:알프레트 폰 티르피츠, weber:막스 베버, wilhelm2:빌헬름 2세, bebel:아우구스트 베벨
+de38 bernstein:에두아르트 베른슈타인, kautsky:카를 카우츠키, luxemburg:로자 룩셈부르크, marx:카를 마르크스, engels:프리드리히 엥겔스, bebel:아우구스트 베벨
+de39 weber:막스 베버, schmoller:구스타프 슈몰러, sombart:베르너 좀바르트, naumann:프리드리히 나우만
+de40 baeumer:게르트루트 보이머, zetkin:클라라 체트킨, lange:헬레네 랑게, bebel:아우구스트 베벨, stoecker:아돌프 슈퇴커, juchacz:마리 유하츠
+de41 nietzsche:프리드리히 니체
+de42 trotha:로타르 폰 트로타, buelow:베른하르트 폰 뷜로, bebel:아우구스트 베벨, erzberger:마티아스 에르츠베르거
+de43 buelow:베른하르트 폰 뷜로, bethmann:테오발트 폰 베트만 홀베크
+de44 kliebknecht:카를 리프크네히트, bethmann:테오발트 폰 베트만 홀베크, hindenburg:파울 폰 힌덴부르크, ludendorff:에리히 루덴도르프, wilhelm2:빌헬름 2세, luxemburg:로자 룩셈부르크, juenger:에른스트 윙거
+de45 sombart:베르너 좀바르트, hmann:하인리히 만, tmann:토마스 만, plenge:요한 플렝에, troeltsch:에른스트 트뢸치, weber:막스 베버, einstein:알베르트 아인슈타인
+de46 hindenburg:파울 폰 힌덴부르크, ludendorff:에리히 루덴도르프, erzberger:마티아스 에르츠베르거, bethmann:테오발트 폰 베트만 홀베크, tirpitz:알프레트 폰 티르피츠, kapp:볼프강 카프
+de47 scheidemann:필리프 샤이데만, ebert:프리드리히 에베르트, luxemburg:로자 룩셈부르크, ludendorff:에리히 루덴도르프, eisner:쿠르트 아이스너, kliebknecht:카를 리프크네히트, erzberger:마티아스 에르츠베르거, noske:구스타프 노스케, hindenburg:파울 폰 힌덴부르크, hitler:아돌프 히틀러, rathenau:발터 라테나우, kessler:하리 그라프 케슬러, troeltsch:에른스트 트뢸치
+de48 scheidemann:필리프 샤이데만, troeltsch:에른스트 트뢸치, weber:막스 베버, ebert:프리드리히 에베르트, erzberger:마티아스 에르츠베르거, stresemann:구스타프 슈트레제만, kessler:하리 그라프 케슬러, hitler:아돌프 히틀러
+de49 ebert:프리드리히 에베르트, preuss:후고 프로이스, weber:막스 베버, naumann:프리드리히 나우만, juchacz:마리 유하츠
+de50 spengler:오스발트 슈펭글러, nietzsche:프리드리히 니체, marx:카를 마르크스, troeltsch:에른스트 트뢸치, tmann:토마스 만
+de51 kapp:볼프강 카프, erzberger:마티아스 에르츠베르거, rathenau:발터 라테나우, hitler:아돌프 히틀러, stresemann:구스타프 슈트레제만, ludendorff:에리히 루덴도르프, kessler:하리 그라프 케슬러
+de52 tmann:토마스 만, meinecke:프리드리히 마이네케, cassirer:에른스트 카시러, heidegger:마르틴 하이데거, schmitt:카를 슈미트, kelsen:한스 켈젠, tucholsky:쿠르트 투홀스키, ossietzky:카를 폰 오시에츠키, mannheim:카를 만하임, kracauer:지크프리트 크라카우어, novalis:노발리스, rathenau:발터 라테나우, goebbels:요제프 괴벨스
+de53 moeller:아르투어 묄러 판 덴 브루크, juenger:에른스트 윙거, schmitt:카를 슈미트, ejjung:에트가르 율리우스 융, spengler:오스발트 슈펭글러, bismarck:오토 폰 비스마르크, papen:프란츠 폰 파펜, heller:헤르만 헬러, tmann:토마스 만
+de54 hindenburg:파울 폰 힌덴부르크, bruening:하인리히 브뤼닝, papen:프란츠 폰 파펜, schleicher:쿠르트 폰 슐라이허, hitler:아돌프 히틀러, hilferding:루돌프 힐퍼딩, kessler:하리 그라프 케슬러
+de55 hitler:아돌프 히틀러, goebbels:요제프 괴벨스, marx:카를 마르크스, gstrasser:그레고어 슈트라서, rosenberg:알프레트 로젠베르크
+de56 hindenburg:파울 폰 힌덴부르크, hitler:아돌프 히틀러, schleicher:쿠르트 폰 슐라이허, gstrasser:그레고어 슈트라서, papen:프란츠 폰 파펜, goering:헤르만 괴링, goebbels:요제프 괴벨스, kaas:루트비히 카스, wels:오토 벨스, klemperer:빅토르 클렘페러, kessler:하리 그라프 케슬러, haffner:제바스티안 하프너
+de57 heidegger:마르틴 하이데거, tmann:토마스 만, einstein:알베르트 아인슈타인, hmann:하인리히 만, tucholsky:쿠르트 투홀스키, marx:카를 마르크스, goebbels:요제프 괴벨스, huch:리카르다 후흐
+de58 niemoeller:마르틴 니묄러, barth:카를 바르트
+de59 baeck:레오 베크, goering:헤르만 괴링, grynszpan:헤르셸 그린슈판, goebbels:요제프 괴벨스, hitler:아돌프 히틀러, weltsch:로베르트 벨치, klemperer:빅토르 클렘페러
+de60 hitler:아돌프 히틀러, lbeck:루트비히 베크

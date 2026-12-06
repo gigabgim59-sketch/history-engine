@@ -1,0 +1,9 @@
+nohit de01 hegel
+nohit de06 fw3
+nohit de10 fw4
+nohit de17 fw4
+nohit de18 fw4
+nohit de23 wilhelm1
+nohit de37 wilhelm2
+nohit de44 wilhelm2
+nohit de56 wels
