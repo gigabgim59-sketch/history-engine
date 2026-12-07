@@ -3,7 +3,7 @@
 - 집필 완료, 검수 전(2026-12-07). 출간 진행.
 - 계획 확정 2026-12-07(SPEC.md). 사용자 지시 "추가 승인 물어보지 말고 끝까지 진행"에 따라 집필·검사·출간까지 이어 간다.
 - 작업 환경: 사용자 PC(Windows). 휴대용 Node `C:\Users\사용자\code\.tools\node`(ph 때 설치). npm 의존성은 books/ph에서 복사했다.
-- 엔진 수정: engine/에서 고친 뒤 이 폴더로 복사했다(template.html, build.mjs, checks/lengths.mjs, print/make.mjs). E-23(분량 표시를 등급:종류별로)과 E-27(책 사이 참조). library/xref.mjs·xref.json, embed_tail.html, shell.html도 고쳤다. DEFECTS 참조.
+- 엔진 수정: engine/에서 고친 뒤 이 폴더로 복사했다(template.html, build.mjs, checks/lengths.mjs, print/make.mjs). E-23(분량 표시를 등급:종류별로)과 E-28(책 사이 참조). library/xref.mjs·xref.json, embed_tail.html, shell.html도 고쳤다. DEFECTS 참조.
 - geo.mjs: np의 것을 중부 유럽 범위(경도 0.5–25.5, 위도 45–56.8, 표준 위선 51°)로 바꾸었다.
 
 ## 보정 측정 (2026-12-07, node build.mjs + 세션 measure.mjs)

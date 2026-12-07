@@ -1,4 +1,4 @@
-// 책 사이 참조 목록(DEFECTS E-27): 저장소 뿌리에서 node library/xref.mjs → library/xref.json
+// 책 사이 참조 목록(DEFECTS E-28): 저장소 뿌리에서 node library/xref.mjs → library/xref.json
 // {책 id: {t: 제목, ch: {장 id: [장 번호, 장 제목]}}}. 장 번호는 빌드와 같이 EVENTS 순서(1부터).
 import fs from 'fs';import path from 'path';import {pathToFileURL} from 'url';
 const R=JSON.parse(fs.readFileSync('library/books.json','utf8'));const out={};

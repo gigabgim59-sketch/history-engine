@@ -37,7 +37,7 @@ const josa = (w, a, b) => { const c = [...w].reverse().find(ch => /[가-힣]/.te
 // ── 글 다듬기 ──
 const E = Object.fromEntries(D.events.map(e => [e.id, e]));
 const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// 책 사이 참조(DEFECTS E-27): 인쇄본에서는 책과 장 이름을 글로 적는다
+// 책 사이 참조(DEFECTS E-28): 인쇄본에서는 책과 장 이름을 글로 적는다
 const XR = D.xref || {};
 const xrT = (b, c, full) => { const x = XR[b] && XR[b].ch && XR[b].ch[c]; if (!x) return ''; return full ? `『${XR[b].t}』 제${x[0]}장 「${x[1]}」` : `(『${XR[b].t}』 ${x[0]}장)`; };
 const ref = t => t.replace(/\[\[([a-z]{2}):(\w+)\]\]/g, (m, b, c) => esc(xrT(b, c, false))).replace(/(?:\[\[(\w+)\]\])+/g, m => {

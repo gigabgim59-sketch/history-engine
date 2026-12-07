@@ -67,7 +67,7 @@ for(const p of Object.values(PARTX))if(p)JSON.stringify(p).replace(/\[\[(\w+)\]\
 for(const k of Object.keys(AXCH))if(!ids.has(k))err.push('axch '+k);
 for(const m of GROUP_CH)for(const [gid,l] of Object.entries(m)){if(!D.GROUPS.find(x=>x.id===gid))err.push('group '+gid);l.forEach(([c,a])=>{if(!ids.has(c))err.push('gch '+c);if(!D.AXES.find(x=>x.id===a))err.push('gax '+a);});}
 if(CONCL)JSON.stringify(CONCL).replace(/\[\[(\w+)\]\]/g,(m,x)=>{if(!ids.has(x))err.push('conclref '+x);});
-// 책 사이 참조(DEFECTS E-27): 본문 [[np:n24]]과 장 칸 xr:[['np','n24']]을 서가 목록(library/xref.json, library/xref.mjs가 만든다)으로 검사한다
+// 책 사이 참조(DEFECTS E-28): 본문 [[np:n24]]과 장 칸 xr:[['np','n24']]을 서가 목록(library/xref.json, library/xref.mjs가 만든다)으로 검사한다
 const XREF={};{const xs=[];const add=(b,c,w)=>xs.push([b,c,w]);
  const scan=(v,w)=>JSON.stringify(v).replace(/\[\[([a-z]{2}):(\w+)\]\]/g,(m,b,c)=>{add(b,c,w);return m;});
  Object.entries(BODY).forEach(([k,v])=>scan(v,k));Object.values(PARTX).forEach(p=>p&&scan(p,'part'));if(CONCL)scan(CONCL,'concl');

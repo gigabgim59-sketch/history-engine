@@ -73,6 +73,54 @@ h2 small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:.4rem}
 .how div>b{display:block;margin-bottom:.15rem}
 .how p{margin:0;color:var(--muted)}
 .tbtn{position:absolute;top:1rem;right:16px}
+/* 서가 공통 읽는 법 */
+.hacts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.6rem}.hacts .cont{margin-top:0}
+.gl{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--accent)}.gl:hover{text-decoration:underline}
+#gd[hidden]{display:none}
+.gbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem 10px;padding-top:max(.3rem,env(safe-area-inset-top,0px));border-bottom:3px solid var(--accent);background:var(--surface)}
+.gbar .vt{flex:1;min-width:0;font-weight:800;font-size:.95rem}
+.gw{max-width:46rem;margin:0 auto;padding:2rem 16px calc(3rem + env(safe-area-inset-bottom,0px))}
+.gk{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.04em;margin:0}
+.gw h1{margin:.2rem 0 .8rem}
+.gw p,.gw dd{text-align:justify;word-break:normal;line-break:normal;overflow-wrap:break-word}
+.gl1{color:var(--muted)}
+.gtoc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 .5rem}
+.gtoc a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.2rem .8rem;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--ink)}
+.gw h2{display:flex;align-items:baseline;gap:.55rem;scroll-margin-top:56px}
+.gw h2 span{font-size:.85rem;color:var(--accent)}
+.gd2{margin:0}.gd2 dt{font-weight:800;margin-top:.9rem}.gd2 dd{margin:.15rem 0 0;color:var(--ink)}
+.gt{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6rem 0}
+.gt th,.gt td{text-align:left;border-bottom:1px solid var(--line);padding:.35rem .5rem;vertical-align:top}
+.gt td:first-child{white-space:nowrap;font-weight:700}
+.gend{text-align:center;margin-top:2rem}.gend .btn.pri{--c:var(--accent)}
+.vbar .gbtn{flex:none;border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem;font-size:.82rem;font-weight:700;text-decoration:none;color:var(--ink);background:var(--bg);white-space:nowrap}
+/* 고르기: 묶음 탭·찾기·보기 */
+.pick{position:sticky;top:0;z-index:5;background:var(--bg);padding:.7rem 0 .55rem;margin-top:1.2rem;border-bottom:1px solid var(--line)}
+.pick[hidden]{display:none}
+.ptop{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem}
+#q{flex:1;min-width:0;font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:.45rem 1rem}
+.vw{background:var(--surface)}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.1rem 0 .15rem;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.28rem .85rem;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);white-space:nowrap}
+.tabs button small{font-weight:500;margin-left:.3rem}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.none{color:var(--muted);text-align:center;padding:2rem 0}.none[hidden]{display:none}
+#shelves.js h2{margin-top:1.6rem}
+#shelves.js h2:first-child{border-top:0;padding-top:0;margin-top:1.3rem}
+.strata{max-width:calc(100% - 60px)}.strata i{flex:0 1 10px;min-width:3px}
+.rows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .rt{flex:1;min-width:0;display:flex;gap:.75rem;text-decoration:none;color:var(--ink)}
+.row .sw{flex:none;width:6px;border-radius:3px;background:var(--c)}
+.row .rt b{display:block;font-size:1.05rem;line-height:1.35}
+.row .rt small{display:block;color:var(--muted);font-size:.85rem;line-height:1.45}
+.row .rt:hover b{text-decoration:underline;text-decoration-color:var(--c)}
+.row .meta{flex:none;font-size:.78rem;color:var(--c);font-weight:700;white-space:nowrap;text-align:right}
+.row .ra{flex:none;display:flex;gap:.35rem}
+.btn.sm{min-height:2.1rem;padding:.2rem .8rem;font-size:.82rem}
+@media (max-width:640px){.row{flex-wrap:wrap;gap:.45rem .6rem}.row .rt{flex:1 1 100%}.row .meta{text-align:left;padding-left:calc(6px + .75rem)}.row .ra{margin-left:auto}}
 .libtop{position:relative;max-width:1080px;margin:0 auto}
 footer{color:var(--muted);font-size:.8rem;text-align:center;padding:2rem 16px 0}
 /* 책 보기 */
@@ -81,6 +129,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:2rem 16px 0}
 .vbar{flex:none;display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem 10px;padding-top:max(.3rem,env(safe-area-inset-top,0px));border-bottom:3px solid var(--c,var(--line));background:var(--surface)}
 .vbar .back{flex:none;border:0;background:transparent;cursor:pointer;font-weight:700;font-size:.9rem;padding:.35rem .5rem;border-radius:8px;white-space:nowrap}
 .vbar .back:hover{background:var(--soft)}
+.gbar .back{flex:none;border:0;background:transparent;cursor:pointer;font-weight:700;font-size:.9rem;padding:.35rem .5rem;border-radius:8px;white-space:nowrap}.gbar .back:hover{background:var(--soft)}
 .vbar .vt{flex:1;min-width:0;font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{flex:none;display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
 .seg button{border:0;background:transparent;border-radius:999px;padding:.2rem .75rem;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--muted);white-space:nowrap}
@@ -107,22 +156,105 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:2rem 16px 0}
   <h1>__TITLE__</h1>
   <p class="sub">__SUB__</p>
   <p class="lede">__LEDE__</p>
-  <a class="cont" id="cont" href="#" hidden></a>
+  <div class="hacts"><a class="cont" id="cont" href="#" hidden></a><a class="gl" href="#guide">읽는 법 →</a></div>
  </section>
- <div id="shelves">__SHELVES__</div>
- <h2>이 파일을 쓰는 법</h2>
- <div class="how">
-  <div><b>책 펼치기</b><p>카드의 <b>읽기</b>로 본문을, <b>읽는 법</b>으로 그 책의 안내를 엽니다. 위쪽 띠에서 본문과 읽는 법을 오가고 다른 책으로 건너갑니다.</p></div>
-  <div><b>주소로 다시 열기</b><p>읽는 자리는 주소 끝에 붙습니다. 그 주소를 즐겨찾기에 넣거나 다시 열면 같은 장으로 돌아옵니다. 뒤로가기도 그대로 쓸 수 있습니다.</p></div>
-  <div><b>밑줄과 책갈피</b><p>책마다 따로 이 기기의 브라우저에 저장됩니다. 서로 섞이지 않고, 서버로 보내지는 것은 없습니다.</p></div>
+ <div class="pick" id="pick" hidden>
+  <div class="ptop">
+   <input id="q" type="search" placeholder="제목·시대·주제로 찾기" aria-label="책 찾기" autocomplete="off">
+   <div class="seg vw" role="group" aria-label="보기"><button type="button" data-w="list">목록</button><button type="button" data-w="card">카드</button></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="묶음"></div>
  </div>
- <footer>__FOOTER__</footer>
+ <p class="none" id="none" hidden>찾는 책이 없습니다. 다른 말로 찾거나 ‘전체’를 고르세요.</p>
+ <div id="shelves">__SHELVES__</div>
+ <footer>__FOOTER__ · <a href="#guide">읽는 법</a></footer>
+</div>
+<div id="gd" hidden>
+ <div class="gbar"><button class="back" id="gback" type="button" aria-label="서가로 돌아가기">← <span>서가</span></button><div class="vt">읽는 법</div></div>
+ <article class="gw">
+  <p class="gk">서가의 모든 책에 공통</p>
+  <h1>읽는 법</h1>
+  <p class="gl1">서가의 책들은 모두 같은 틀로 만들었습니다. 이 안내 하나로 어느 책이든 읽을 수 있습니다. 다만 책의 성격에 따라 몇몇 화면은 없거나 이름이 다릅니다. 장소가 없는 책에는 지도가 없고, 사상이나 쟁점을 다루는 책은 장의 절 이름이 사건 책과 다릅니다.</p>
+  <nav class="gtoc" aria-label="읽는 법 차례"><a href="#guide" data-to="g1">책 고르기</a><a href="#guide" data-to="g2">다섯 갈래 읽는 길</a><a href="#guide" data-to="g3">한 장의 짜임</a><a href="#guide" data-to="g4">책 안의 화면들</a><a href="#guide" data-to="g5">읽기 도구</a><a href="#guide" data-to="g6">휴대폰과 단축키</a><a href="#guide" data-to="g7">이 서가의 원칙</a><a href="#guide" data-to="g8">자주 묻는 것</a></nav>
+
+  <h2 id="g1"><span>1</span>책 고르기</h2>
+  <p>첫 화면의 <b>묶음 탭</b>(유라시아와 유럽, 아메리카, 동아시아, 사상과 신앙 …)을 누르면 그 묶음의 책만 남습니다. <b>찾기</b> 칸에 제목이나 시대, 주제(예: 혁명, 신학, 1900)를 넣으면 맞는 책만 보입니다. <b>목록</b>은 한 권을 한 줄로, <b>카드</b>는 소개 글까지 크게 보여 줍니다. 고른 묶음과 보기는 이 기기에 기억됩니다.</p>
+  <p><b>읽기</b>를 누르면 책이 이 파일 안에서 펼쳐집니다. 위쪽 띠의 <b>← 서가</b>로 돌아오고, 넓은 화면에서는 띠 오른쪽 목록으로 다른 책에 바로 건너갑니다. 띠의 <b>읽는 법</b>은 언제든 이 안내를 엽니다. <b>PDF</b>는 그 책의 줄글만 모은 A4 인쇄본입니다. 지도·연표·인물·용어 같은 화면은 PDF에 없습니다.</p>
+
+  <h2 id="g2"><span>2</span>다섯 갈래 읽는 길</h2>
+  <p>장과 장이 서로 이어져 있어서 어느 길로 들어와도 다른 길로 건너갈 수 있습니다.</p>
+  <dl class="gd2">
+   <dt>책처럼 차례대로</dt><dd><b>읽기</b> 화면의 머리말에서 시작해 장 끝의 <b>다음</b>으로 넘어갑니다. 부가 바뀌면 그 부의 배경(부 머리)이 먼저 나옵니다. 시대의 큰 그림을 먼저 보여 주므로 건너뛰지 않기를 권합니다. 마지막에는 책의 물음에 다시 답하는 <b>맺음</b>이 있습니다.</dd>
+   <dt>궁금한 사건 하나에서</dt><dd>맨 위 찾기 칸에 사건·인물·용어를 넣거나 지도·연표에서 번호를 누릅니다. 장을 읽은 뒤 끝의 <b>고리</b>에서 원인과 결과를 따라갑니다. 고리마다 왜 이어지는지 한 문장이 붙어 있습니다.</dd>
+   <dt>한 지역이나 무대만</dt><dd>지도가 있는 책은 <b>무대 연표</b>에서 무대(지역)를 누르고 ‘그 무대의 장만 이어 읽기’를 고릅니다. 장 끝의 다음이 그 무대의 다음 장으로 이어집니다.</dd>
+   <dt>한 사람이나 집단을</dt><dd><b>인물</b>에서 이름을 누르면 그 사람이 나오는 장과 행적이 모입니다. <b>사람들의 변화</b>가 있는 책은 집단(예: 농민, 여성)마다 언제 무엇이 바뀌었는지 모아 보여 줍니다.</dd>
+   <dt>한 흐름을 끝까지</dt><dd><b>줄기</b>는 책을 관통하는 몇 갈래 흐름(예: 학파, 교단, 혁명의 계보)을 부를 건너 시간순으로 모읍니다. <b>요소별 변천</b>이 있는 책은 한 땅·조직·개념의 일대기를 한 편의 글로 읽게 해 줍니다.</dd>
+  </dl>
+
+  <h2 id="g3"><span>3</span>한 장의 짜임</h2>
+  <p>모든 장은 같은 순서로 쓰였습니다. 틀을 알면 필요한 부분만 골라 읽기 쉽습니다. 장의 무게에 따라 분량이 다릅니다. <b>핵심</b> 장이 가장 길고, 주요 장과 보조 장이 그다음입니다.</p>
+  <dl class="gd2">
+   <dt>장 머리</dt><dd>부와 장 번호, 연대와 장소, 중요도, 이 장이 답하려는 물음, 핵심 요약. 책갈피와 링크 복사 단추도 여기 있습니다.</dd>
+   <dt>먼저 알아 둘 것</dt><dd>처음 읽는 사람을 위해 시대·장소·사람을 풀어 주는 안내. 배경지식이 있으면 건너뛰어도 됩니다.</dd>
+   <dt>본문의 절</dt><dd>사건 장은 대개 배경 → 원인 → 주체 → 전개 → 영향의 순서입니다. 절 이름은 책과 장의 종류에 따라 다릅니다. 쟁점 장은 ‘물음이 생긴 자리 → 답들 → 논거와 반론’으로, 사상가·교단 장은 ‘근본 명제나 뿌리 → 믿음 → 사람과 기관’으로 나아갑니다. ◆가 붙은 장은 한 교단·전통·사상가·운동을 그 자신의 말로 풀이하는 장입니다.</dd>
+   <dt>해석의 갈림 · 흔한 오해</dt><dd>학자들의 견해가 갈리는 곳을 학자 이름과 연도와 함께 적고, 널리 퍼진 잘못된 이해를 따로 모았습니다. 사실과 해석을 나누어 읽을 수 있게 한 자리입니다.</dd>
+   <dt>그 시대의 말 · 작품</dt><dd>그 시대 사람들이 쓴 말과, 그 사건을 읽는 데 도움이 되는 원전·연구서·작품. 책에 따라 없을 수 있습니다.</dd>
+   <dt>고리 · 근거 도서</dt><dd>앞선 장(원인)과 다음 장(결과), 그리고 이 장이 기댄 책과 그 부분.</dd>
+  </dl>
+  <p>본문에서 이름 아래 색 밑줄이 있는 사람을 누르면 생몰년과 역할이, 점선이 그어진 말을 누르면 용어 풀이가 뜹니다. ‘(15장)’처럼 붉은 장 번호를 누르면 그 장으로 갑니다.</p>
+
+  <h2 id="g4"><span>4</span>책 안의 화면들</h2>
+  <p>책 맨 위의 탭으로 오갑니다. 어느 화면에서든 장을 누르면 그 장의 요약이 뜨고, 본문으로 들어갈 수 있습니다. 책마다 있는 화면이 조금씩 다릅니다.</p>
+  <dl class="gd2">
+   <dt>읽기</dt><dd>머리말, 부 머리, 장, 맺음. 왼쪽 위 ☰로 전체 차례를 엽니다.</dd>
+   <dt>지도</dt><dd>사건이 일어난 자리. 시대(부)를 고르면 그 시대의 장만 남고, 번호를 누르면 원인과 결과가 화살표로 이어집니다. 장소가 없는 책(쟁점·사상 책)에는 없습니다.</dd>
+   <dt>연표</dt><dd>무대(지역)를 가로줄로 놓은 연표. 무대를 고르면 그 무대의 장만 이어 읽을 수 있습니다.</dd>
+   <dt>연결망</dt><dd>고른 장을 가운데 두고 원인의 사슬과 결과의 사슬을 펼칩니다. 선을 누르면 두 장이 왜 이어지는지 나옵니다. 범주(부·축·줄기·중요도)로 장을 모아 볼 수도 있습니다.</dd>
+   <dt>인물</dt><dd>책에 나오는 사람들을 진영·학파·교단별 색으로 모았습니다. 띠는 생애, 띠 위의 점은 그 사람이 나오는 장입니다.</dd>
+   <dt>줄기 · 서가 · 용어</dt><dd>줄기는 흐름별 장 모음, 서가는 그 책의 근거 문헌과 그 책이 쓰인 장, 용어는 분야별 사전입니다.</dd>
+  </dl>
+
+  <h2 id="g5"><span>5</span>읽기 도구</h2>
+  <dl class="gd2">
+   <dt>찾기</dt><dd>맨 위 검색창에 사건·인물·용어·책 이름을 넣으면 바로 결과가 뜹니다. PC에서는 / 키로 곧장 갑니다.</dd>
+   <dt>지금 읽는 절 띠</dt><dd>긴 글 위쪽에 따라다니는 띠. 지금 절 이름과 진행 정도가 보이고, 누르면 절 목록이 펼쳐집니다.</dd>
+   <dt>직전 위치로</dt><dd>장 번호나 이름을 따라간 뒤에는 오른쪽 아래 ‘← 직전 위치로’가 나타납니다. 브라우저의 뒤로가기도 같은 자리로 돌아옵니다.</dd>
+   <dt>책갈피 · 링크 복사</dt><dd>장 머리의 ☆ 책갈피로 장을 모아 두고, 링크 복사로 그 장의 주소를 다른 사람에게 보냅니다.</dd>
+   <dt>밑줄 · 밑줄 모음</dt><dd>본문에서 글을 고르면(PC는 끌어서, 휴대폰은 길게 눌러서) ‘밑줄 긋기’가 뜹니다. 그은 밑줄은 밑줄 모음에서 장별로 다시 보고, ‘모두 글로 복사’로 옮길 수 있습니다.</dd>
+   <dt>이어 읽기</dt><dd>마지막에 읽던 장과 자리를 기억합니다. 서가 첫 화면의 ‘이어 펼치기’로 그 책, 그 자리로 돌아옵니다.</dd>
+   <dt>글자 크기 · 어두운 화면</dt><dd>책 오른쪽 위 단추로 글자 크기와 밝기를 바꿉니다. 서가 첫 화면의 ◐ 단추는 서가의 밝기를 바꿉니다.</dd>
+  </dl>
+
+  <h2 id="g6"><span>6</span>휴대폰과 단축키</h2>
+  <p>휴대폰에서는 글을 길게 눌러 고른 뒤 손잡이로 범위를 맞추고 ‘밑줄 긋기’를 누릅니다. 밀어서 뒤로가기를 써도 직전 화면의 그 자리로 돌아옵니다. 지도와 연결망, 인물의 생애 띠는 손가락으로 끌어 옮깁니다. 홈 화면에 추가해 두면 앱처럼 열 수 있습니다.</p>
+  <table class="gt"><thead><tr><th>키</th><th>하는 일</th></tr></thead><tbody>
+   <tr><td>/</td><td>검색창으로 가기</td></tr>
+   <tr><td>Esc</td><td>열린 풀이·검색 결과·차례를 닫기. 열린 것이 없으면 직전 위치로</td></tr>
+   <tr><td>Backspace</td><td>직전 위치로(입력칸 밖에서)</td></tr>
+   <tr><td>Alt + ←</td><td>브라우저 뒤로가기(스크롤 자리까지)</td></tr>
+  </tbody></table>
+
+  <h2 id="g7"><span>7</span>이 서가의 원칙</h2>
+  <p><b>사실과 해석을 나눕니다.</b> 사건은 사실로 쓰고, 평가와 해석은 그것을 말한 학자나 당사자의 이름과 연도에 돌립니다. 견해가 갈리는 곳은 ‘해석의 갈림’에, 잘못 알려진 것은 ‘흔한 오해’에 모았습니다.</p>
+  <p><b>판정하지 않습니다.</b> 종교·사상·교파를 다루는 책은 어느 쪽이 옳은지 판정하지 않고, 각 전통을 그 자신의 말로 진술한 뒤 바깥의 비판을 함께 둡니다. 어느 한 나라나 운동의 눈으로 쓴 <b>관점 책</b>(러시아의 눈, 일본의 눈, 지하드주의의 눈)은 그 눈으로 본 역사를 옮기되, 장마다 바깥의 연구가 무엇을 말하는지 따로 적었습니다.</p>
+  <p><b>모르는 것은 모른다고 씁니다.</b> 추정이 갈리는 숫자는 범위로 적고, 전승에 기댄 이야기는 ‘전해진다’고 밝힙니다. 아직 끝나지 않은 일에는 ‘(진행 중)’을 붙였습니다.</p>
+
+  <h2 id="g8"><span>8</span>자주 묻는 것</h2>
+  <dl class="gd2">
+   <dt>밑줄·책갈피·읽은 표시는 어디에 저장되나요?</dt><dd>이 기기의 브라우저에만, 책마다 따로 저장됩니다. 다른 기기나 시크릿 창에서는 보이지 않고, 사이트 데이터를 지우면 함께 지워집니다. 서버로 보내지는 것은 없습니다. 오래 간직할 문장은 밑줄 모음의 ‘모두 글로 복사’로 옮겨 두기를 권합니다.</dd>
+   <dt>특정 장을 다른 사람에게 보내고 싶어요.</dt><dd>읽는 자리는 주소 끝에 붙습니다. 장 머리의 링크 복사나 브라우저 주소를 그대로 보내면 같은 책, 같은 장이 열립니다.</dd>
+   <dt>사람 이름과 지명 표기가 책마다 다릅니다.</dt><dd>책마다 그 지역의 한국어 표기 관행을 따릅니다. 표기 원칙은 각 책의 머리말에 적었습니다.</dd>
+   <dt>두 책이 같은 사건을 다르게 말합니다.</dt><dd>책들은 서로 다른 물음으로 같은 사건을 다루므로 강조가 다를 수 있습니다. 연도 같은 사실이 엇갈리면 오류이니 알려 주세요.</dd>
+   <dt>PDF와 화면판은 무엇이 다른가요?</dt><dd>PDF는 머리말·부 머리·장 본문·맺음의 줄글만 담습니다. 그 시대의 말, 작품, 인물, 용어, 서가, 지도와 연표, 연결망은 화면판에서만 볼 수 있습니다.</dd>
+  </dl>
+  <p class="gend"><a class="btn pri" href="#">서가로 돌아가기</a></p>
+ </article>
 </div>
 <div id="view" hidden>
  <div class="vbar">
-  <button class="back" id="back" type="button" aria-label="서재로 돌아가기">← <span>서재</span></button>
+  <button class="back" id="back" type="button" aria-label="서가로 돌아가기">← <span>서가</span></button>
   <div class="vt" id="vt"></div>
-  <div class="seg" role="group" aria-label="본문과 읽는 법"><button type="button" data-v="i">본문</button><button type="button" data-v="g">읽는 법</button></div>
+  <a class="gbtn" href="#guide">읽는 법</a>
   <select id="sw" aria-label="다른 책으로"></select>
  </div>
  <div class="frame" id="frame"><div class="load" id="load" hidden><div>책을 펼치는 중…<i></i></div></div></div>
@@ -141,12 +273,33 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('lib-'+k))}catch(
 (function(){const t=store.get('theme');if(t)document.documentElement.dataset.theme=t;
  $('#theme').onclick=()=>{const dark=matchMedia('(prefers-color-scheme: dark)').matches;const cur=document.documentElement.dataset.theme||(dark?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n);};})();
 // 서가
-function shelves(){
- const groups=[...new Set(META.map(b=>b.grp))];
- if(!$('#shelves').children.length)$('#shelves').innerHTML=groups.map(g=>`<h2>${esc(g)}<small>${META.filter(b=>b.grp===g).length}권</small></h2><div class="grid">${META.filter(b=>b.grp===g).map(b=>`
-  <article class="card" style="--c:${COL[b.id]}"><div class="span">${esc(b.span)}</div><h3>${esc(b.t)}</h3><p class="s">${esc(b.sub)}</p><p class="d">${esc(b.desc)}</p>
+// 묶음 탭·찾기·보기(목록/카드). 고른 묶음과 보기는 이 기기에만 기억한다.
+const GROUPS=[...new Set(META.map(b=>b.grp))];
+const pk={g:store.get('grp'),w:store.get('view')||'list',q:''};
+if(pk.g&&!GROUPS.includes(pk.g))pk.g=null;
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
+const card=b=>`<article class="card" style="--c:${COL[b.id]}"><div class="span">${esc(b.span)}</div><h3>${esc(b.t)}</h3><p class="s">${esc(b.sub)}</p><p class="d">${esc(b.desc)}</p>
   <div class="chips"><span>${b.parts}부</span><span>${b.ev}장</span>${b.guide?'<span>읽는 법 포함</span>':''}</div>
-  <div class="acts"><a class="btn pri" href="#${b.id}.i">읽기</a>${b.guide?`<a class="btn" href="#${b.id}.g">읽는 법</a>`:''}${PDF[b.id]?`<a class="btn" href="${PDF[b.id]}" download title="줄글만 담은 A4 인쇄본">PDF</a>`:''}</div></article>`).join('')}</div>`).join('');
+  <div class="acts"><a class="btn pri" href="#${b.id}.i">읽기</a>${b.guide?`<a class="btn" href="#${b.id}.g">읽는 법</a>`:''}${PDF[b.id]?`<a class="btn" href="${PDF[b.id]}" download title="줄글만 담은 A4 인쇄본">PDF</a>`:''}</div></article>`;
+const row=b=>`<li class="row" style="--c:${COL[b.id]}"><a class="rt" href="#${b.id}.i" title="${esc(b.desc)}" tabindex="-1"><span class="sw"></span><span><b>${esc(b.t)}</b><small>${esc(b.sub)}</small></span></a>
+  <span class="meta">${esc(b.span)}<br>${b.parts}부 · ${b.ev}장</span>
+  <span class="ra"><a class="btn sm pri" href="#${b.id}.i">읽기</a>${b.guide?`<a class="btn sm" href="#${b.id}.g">읽는 법</a>`:''}${PDF[b.id]?`<a class="btn sm" href="${PDF[b.id]}" download title="줄글만 담은 A4 인쇄본">PDF</a>`:''}</span></li>`;
+function render(){
+ const q=norm(pk.q);
+ const hit=b=>(!pk.g||b.grp===pk.g)&&(!q||norm(b.t+b.sub+b.desc+b.span+b.grp).includes(q));
+ const shown=META.filter(hit);
+ $('#tabs').innerHTML=`<button type="button" role="tab" aria-selected="${!pk.g}" class="${pk.g?'':'on'}" data-g="">전체<small>${META.length}</small></button>`+
+  GROUPS.map(g=>`<button type="button" role="tab" aria-selected="${pk.g===g}" class="${pk.g===g?'on':''}" data-g="${esc(g)}">${esc(g)}<small>${META.filter(b=>b.grp===g).length}</small></button>`).join('');
+ $('#tabs').querySelectorAll('button').forEach(x=>x.onclick=()=>{pk.g=x.dataset.g||null;store.set('grp',pk.g);render();const p=$('#pick');if(p.getBoundingClientRect().top<0||scrollY>p.offsetTop)scrollTo({top:p.offsetTop});x.scrollIntoView({block:'nearest',inline:'nearest'});});
+ document.querySelectorAll('.vw button').forEach(x=>{x.classList.toggle('on',x.dataset.w===pk.w);x.onclick=()=>{pk.w=x.dataset.w;store.set('view',pk.w);render();};});
+ const sh=$('#shelves');sh.classList.add('js');
+ sh.innerHTML=GROUPS.filter(g=>shown.some(b=>b.grp===g)).map(g=>{const bs=shown.filter(b=>b.grp===g);
+  return `<h2>${esc(g)}<small>${bs.length}권</small></h2>`+(pk.w==='card'?`<div class="grid">${bs.map(card).join('')}</div>`:`<ul class="rows">${bs.map(row).join('')}</ul>`);}).join('');
+ $('#none').hidden=shown.length>0;
+}
+let picked=false;
+function shelves(){
+ if(!picked){picked=true;$('#pick').hidden=false;const qi=$('#q');qi.oninput=()=>{pk.q=qi.value;render();};render();}
  const last=store.get('last');const c=$('#cont');
  if(last&&M[last.id]){c.hidden=false;c.href='#'+last.h;c.style.setProperty('--c',COL[last.id]);c.innerHTML=`마지막에 펼친 책 <b>${esc(M[last.id].t)}</b><span>이어 펼치기 →</span>`;}
 }
@@ -166,12 +319,16 @@ function parse(h){const m=/^#?([a-z]{2})\.([ig])(?:~(.*))?$/.exec(h||'');return 
 function enc(st){return '#'+st.id+'.'+st.v+(st.inner&&st.inner!=='#'?'~'+encodeURI(st.inner.slice(1)):'');}
 let cur=null,ifr=null;const FR=new Map();
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400);}
+// 서가 공통 읽는 법(#guide). 책별 읽는 법은 두지 않는다: 예전 주소(#eu.g…)와 책 안의 guide.html 링크도 여기로 온다.
+function showGuide(){cur=null;$('#view').hidden=true;$('#load').hidden=true;$('#lib').hidden=true;$('#gd').hidden=false;document.title='읽는 법 · '+LIBTITLE;scrollTo(0,0);}
+function route(){const h=location.hash;
+ if(h==='#guide'||/^#[a-z]{2}\.g/.test(h)){if(h!=='#guide')history.replaceState(null,'','#guide');showGuide();return;}
+ show(parse(h));}
 async function show(st){
+ $('#gd').hidden=true;
  if(!st){cur=null;$('#view').hidden=true;$('#load').hidden=true;$('#lib').hidden=false;document.title=LIBTITLE;shelves();return;}
- if(st.v==='g'&&!M[st.id].guide)st.v='i';
  const b=M[st.id];$('#lib').hidden=true;const v=$('#view');v.hidden=false;v.style.setProperty('--c',COL[b.id]);
- $('#vt').textContent=b.t+(st.v==='g'?' · 읽는 법':'');document.title=(st.v==='g'?'읽는 법 · ':'')+b.t;
- document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x.dataset.v===st.v);x.disabled=x.dataset.v==='g'&&!b.guide;});
+ $('#vt').textContent=b.t;document.title=b.t;
  $('#sw').value=b.id;
  // 펼친 문서는 지우지 않고 남겨 둔다(최근 4개). 문서를 지우면 그 문서 안에서 쌓인 기록 칸이
  // 주인 없는 칸이 되어, 뒤로가기를 눌러도 아무 일도 일어나지 않는 칸이 생기기 때문이다.
@@ -192,17 +349,18 @@ async function show(st){
  if(inner)f.setAttribute('data-inner',inner);f.srcdoc=html;FR.set(key,f);$('#frame').appendChild(f);reveal(f);
 }
 function go(st,push){const h=st?enc(st):location.pathname+location.search;if(push)history.pushState(null,'',st?h:h);else history.replaceState(null,'',st?h:h);show(st);}
-addEventListener('popstate',()=>show(parse(location.hash)));
-addEventListener('hashchange',()=>{const st=parse(location.hash);if(!st||!cur||st.id!==cur.id||st.v!==cur.v)show(st);});
+addEventListener('popstate',route);
+addEventListener('hashchange',()=>{if(location.hash==='#guide'||/^#[a-z]{2}\.g/.test(location.hash))return route();const st=parse(location.hash);if(!st||!cur||st.id!==cur.id||st.v!==cur.v)show(st);});
 addEventListener('message',e=>{const m=e.data;if(!m||!m.lib||!cur||!ifr||e.source!==ifr.contentWindow)return;
- if(m.xgo){if(M[m.xgo.id])go({id:m.xgo.id,v:'i',inner:m.xgo.hash||''},true);else toast('이 서가에 없는 책입니다.');return;} // 책 사이 참조(E-27)
- if(m.go){if(m.go==='g'&&!M[cur.id].guide){toast('이 책에는 읽는 법이 따로 없습니다.');return;}go({id:cur.id,v:m.go,inner:m.hash||''},true);return;}
+ if(m.xgo){if(M[m.xgo.id])go({id:m.xgo.id,v:'i',inner:m.xgo.hash||''},true);else toast('이 서가에 없는 책입니다.');return;} // 책 사이 참조(E-28)
+ if(m.go){if(m.go==='g'){history.pushState(null,'','#guide');showGuide();return;}go({id:cur.id,v:'i',inner:m.hash||''},true);return;}
  if(typeof m.hash==='string'){cur={...cur,inner:m.hash};history.replaceState(null,'',enc(cur));store.set('last',{id:cur.id,h:enc(cur).slice(1)});}});
 $('#back').onclick=()=>go(null,true);
-document.querySelectorAll('.seg button').forEach(x=>x.onclick=()=>{if(cur&&x.dataset.v!==cur.v)go({id:cur.id,v:x.dataset.v,inner:''},true);});
+$('#gback').onclick=()=>go(null,true);
+document.querySelectorAll('.gtoc a[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.to);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 $('#sw').innerHTML=META.map(b=>`<option value="${b.id}">${esc(b.t)}</option>`).join('');
 $('#sw').onchange=e=>go({id:e.target.value,v:'i',inner:''},true);
-addEventListener('DOMContentLoaded',()=>{show(parse(location.hash));});
+addEventListener('DOMContentLoaded',route);
 </script>
 __BLOBS__</body>
 </html>

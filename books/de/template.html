@@ -580,7 +580,7 @@ const markRead=id=>{if(!READ[id]){READ[id]=Date.now();store.set('read',READ);}};
 // ── 용어 자동 연결: 한 덩어리 글에서 용어마다 처음 한 번만
 const TERM_RE=new RegExp('('+[...DATA.terms.map(t=>t[0]),...Object.keys(PN)].filter(t=>!/[()]/.test(t)).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
 const TDEF=Object.fromEntries(DATA.terms);
-// 책 사이 참조(DEFECTS E-27): [[np:n24]] → 서가의 다른 책 장. DATA.xref={책:{t,ch:{장:[번호,제목]}}}. 서가 안에서는 embed_tail이 'shelf:' 링크를 셸에 넘긴다
+// 책 사이 참조(DEFECTS E-28): [[np:n24]] → 서가의 다른 책 장. DATA.xref={책:{t,ch:{장:[번호,제목]}}}. 서가 안에서는 embed_tail이 'shelf:' 링크를 셸에 넘긴다
 const XR=DATA.xref||{};
 const xrOk=(b,c)=>XR[b]&&XR[b].ch&&XR[b].ch[c];
 const xrA=(b,c,full)=>{if(!xrOk(b,c))return '';const [no,t]=XR[b].ch[c];return `<a class="ref xref" href="shelf:${b}#/e/${c}" title="${esc('『'+XR[b].t+'』 제'+no+'장 「'+t+'」')}">${full?esc('『'+XR[b].t+'』 제'+no+'장 「'+t+'」'):esc('(『'+XR[b].t+'』 '+no+'장)')}</a>`;};
