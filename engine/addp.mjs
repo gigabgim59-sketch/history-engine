@@ -6,7 +6,7 @@
 // 겹친 키·빈 절·허용되지 않은 키(예: 다른 문자로 쓴 '작品')를 찾아 멈춘다.
 import fs from 'fs';
 import {plain} from './checks/_text.mjs';
-const ORDER=['안내','배경','원인','주체','전개','영향','사관','갈림','오해','말','작품'];
+const ORDER=['안내','배경','원인','주체','전개','영향','사관','갈림','오해','분명','말','작품'];
 const ALLOWED=new Set(ORDER);
 const files=fs.readdirSync('.').filter(f=>/^body_p\d+[a-z]?\.mjs$/.test(f)).sort();
 const spec=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
@@ -22,7 +22,7 @@ for(const x0 of spec){const x={...x0,s:String(x0.s||'').normalize('NFC').trim()}
  if(x.after){const arr=ch[x.s]||[];const hits=arr.filter(p=>typeof p==='string'&&p.includes(x.after));
    if(hits.length!==1)throw new Error(`기준 문장이 ${hits.length}곳: ${x.c} ${x.s} ${x.after}`);
    const i=arr.indexOf(hits[0]);const k=hits[0].indexOf(x.after)+x.after.length;arr[i]=hits[0].slice(0,k)+x.add+hits[0].slice(k);}
- else{const isPair=x.s==='말'||x.s==='작품'||x.s==='사관';
+ else{const isPair=x.s==='말'||x.s==='작품'||x.s==='사관'||x.s==='분명';
    if(isPair?!Array.isArray(x.t):typeof x.t!=='string')throw new Error(`t의 형식이 맞지 않음: ${x.c} ${x.s}`);
    if(!isPair&&(!x.t.trim()||ALLOWED.has(x.t.trim())))throw new Error(`빈 문단이거나 절 이름만 있는 문단: ${x.c} ${x.s}`);
    if(!ch[x.s])ch[x.s]=[];const arr=ch[x.s];const at=x.at===undefined?arr.length:x.at;arr.splice(at,0,x.t);}
