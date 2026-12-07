@@ -1,6 +1,6 @@
 # 독일이라는 물음 (de) — 진행 상태
 
-- 집필 완료, 검수 전(2026-12-07). 출간 진행.
+- 출간 (2026-12-07): history-all 4194183. 서가 24권(묶음 6), PDF `pdf/독일이라는물음_A4.pdf` 243쪽. 독립 검수는 하지 않았다(LIBRARY U10). 서가 병합은 history-all의 index.html에서 extract.py로 꺼낸 책들과 임시 등록부(html 경로를 library/build로)로 했다. xcheck의 de 관련 엇갈림 1건(『라인 신문』 1842/1843)은 창간과 금지의 차이라 그대로 둔다. 서가 화면 390·1280에서 de 카드·PDF 링크·장 열기·책 사이 고리(→np) 확인.
 - 계획 확정 2026-12-07(SPEC.md). 사용자 지시 "추가 승인 물어보지 말고 끝까지 진행"에 따라 집필·검사·출간까지 이어 간다.
 - 작업 환경: 사용자 PC(Windows). 휴대용 Node `C:\Users\사용자\code\.tools\node`(ph 때 설치). npm 의존성은 books/ph에서 복사했다.
 - 엔진 수정: engine/에서 고친 뒤 이 폴더로 복사했다(template.html, build.mjs, checks/lengths.mjs, print/make.mjs). E-23(분량 표시를 등급:종류별로)과 E-28(책 사이 참조). library/xref.mjs·xref.json, embed_tail.html, shell.html도 고쳤다. DEFECTS 참조.
