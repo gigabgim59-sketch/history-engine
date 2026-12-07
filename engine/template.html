@@ -751,6 +751,7 @@ function viewEvent0(id,rid){
    ${BD('사관')?`<aside class="box hvb"><p class="lbl">${esc(DATA.meta.hvl||'관점들의 풀이')}</p><dl class="hvl">${BD('사관').map(([a,t])=>`<dt>${esc(a)}</dt><dd>${rich(t)}</dd>`).join('')}</dl></aside>`:''}
    ${BD('갈림')||DRAFT?`<aside class="box deb"><p class="lbl">${esc((DATA.meta&&DATA.meta.debl)||'해석의 갈림')}</p>${BD('갈림')?`<div class="rh">${rhHtml(BD('갈림'))}</div>`:todo(`책마다, 학설마다 다르게 보는 지점.`)}</aside>`:''}
    ${BD('오해')||DRAFT?`<aside class="box myth"><p class="lbl">흔한 오해</p>${BD('오해')?`<div class="rh">${rhHtml(BD('오해'))}</div>`:todo(`널리 퍼진 잘못된 이해와 그 교정.`)}</aside>`:''}
+   ${BD('분명')?`<aside class="box hvb clar"><p class="lbl">이 장에서 분명히 해 둘 것</p><dl class="hvl">${BD('분명').map(([a,t])=>`<dt>${rich(a)}</dt><dd>${rich(t)}</dd>`).join('')}</dl></aside>`:''}
    <section class="slot"><h2>고리</h2><div class="links">
     <div><p class="lbl">${LKN?LKN.pvH:'앞선 고리 (원인)'}</p><ul>${e.pv.length?whyList(e.pv,x=>why(x,id),x=>lkChip(x,id)):'<li class="note">이 책의 범위에서는 출발점입니다.</li>'}</ul></div>
     <div><p class="lbl">${LKN?LKN.nxH:'다음 고리 (영향)'}</p><ul>${e.nx.length?whyList(e.nx,x=>why(id,x),x=>lkChip(id,x)):`<li class="note">${LKN?LKN.end:'이 책의 범위에서는 이어지는 사건을 따로 두지 않았습니다.'}</li>`}</ul></div></div>${lkLegend()}
