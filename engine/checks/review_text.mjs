@@ -17,7 +17,7 @@ const LAB = {
   영향: grab(/<section class="slot"><h2>(영향[^<$]*)<\/h2>/, '영향'),
   사관: M.hvl || grab(/class="box hvb"><p class="lbl">([^<$]+)<\/p>/, '관점들의 풀이'),
   갈림: M.debl || grab(/class="box deb"><p class="lbl">([^<$]+)<\/p>/, '해석의 갈림'),
-  오해: '흔한 오해', 말: '그 시대의 말', 작품: '이 장의 작품',
+  오해: '흔한 오해', 분명: '이 장에서 분명히 해 둘 것', 말: '그 시대의 말', 작품: '이 장의 작품',
 };
 const E = Object.fromEntries(D.events.map(e => [e.id, e]));
 const P = Object.fromEntries(D.parts.map(p => [p.id, p]));
@@ -32,6 +32,7 @@ const chap = e => {
     s += `\n### ${lab}\n`;
     if (k === '사관') s += v.map(([a, t]) => `- **${a}**: ${ref(t)}`).join('\n') + '\n';
     else if (k === '말') s += v.map(([w, x]) => `- ${w}: ${ref(x)}`).join('\n') + '\n';
+    else if (k === '분명') s += v.map(([q, a]) => `- 물음: ${ref(q)} — 답: ${ref(a)}`).join('\n') + '\n';
     else if (k === '작품') s += v.map(([w, y, x]) => `- ${w} (${y}): ${ref(x)}`).join('\n') + '\n';
     else s += v.map(x => x.startsWith('## ') ? `#### ${x.slice(3)}` : ref(x)).join('\n\n') + '\n';
   }
@@ -51,7 +52,7 @@ for (const p of D.parts) {
   if (p.sum) front += '\n' + p.sum.map(ref).join('\n\n') + '\n';
 }
 front += `\n## 맺음 ${M.endT || ''}\n` + (D.concl || []).map(x => ref(x)).join('\n\n') + '\n';
-front += `\n## 서가(${(D.books || []).length}권)\n` + (D.books || []).map(b => `- [${b.id}] ${b.a || ''} · ${b.t || ''} · ${b.pub || ''}${b.o || b.y ? ' · ' + (b.o || b.y) : ''}${b.role ? ' — ' + b.role : ''}`).join('\n') + '\n';
+front += `\n## 서가(${(D.books || []).length}권)\n` + (D.books || []).map(b => `- [${b.id}] ${b.a || ''} · ${b.t || ''}${b.pub ? ' · ' + b.pub : ''}${b.o || b.y ? ' · ' + (b.o || b.y) : ''}${b.role ? ' — ' + b.role : ''}`).join('\n') + '\n';
 fs.writeFileSync(path.join(out, 'front.md'), front);
 let idx = `# 『${M.title || ''}』 장 요약과 연도 문장\n\n` + ev.map(e => `- 제${e.no}장 ${e.t} (${e.y}): ${ref(e.s || '')}`).join('\n') + '\n';
 fs.writeFileSync(path.join(out, 'index.md'), idx);

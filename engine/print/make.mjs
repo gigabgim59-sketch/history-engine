@@ -136,7 +136,7 @@ for (const p of D.parts) {
     if (B['사관'] && B['사관'].length) body += `<p class="h3">${esc(L.hv)}</p>` + B['사관'].map(([a, t]) => `<p class="fh">${esc(a)}</p><p>${rich(t)}</p>`).join('');
     body += sec(L.deb, B['갈림']);
     body += sec(L.myth, B['오해']);
-    if (B['분명'] && B['분명'].length) body += `<p class="h3">이 장에서 분명히 해 둘 것</p>` + B['분명'].map(([a, t]) => `<p class="fh">${rich(a)}</p><p>${rich(t)}</p>`).join('');
+    if (B['분명'] && B['분명'].length) body += `<p class="h3">이 장에서 분명히 해 둘 것</p>` + B['분명'].map(([a, t]) => `<div class="qa"><p class="fh">${rich(a)}</p><p>${rich(t)}</p></div>`).join('');
     const xr = (e.xr || []).map(([b, c]) => xrT(b, c, true)).filter(Boolean);
     if (xr.length) body += `<p class="h3">서가에서 이어 읽기</p><p>${xr.map(esc).join(' · ')}</p>`;
     body += '</section>';

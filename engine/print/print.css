@@ -58,3 +58,6 @@ table.mt th,table.mt td{border-top:.3pt solid #999;border-bottom:.3pt solid #999
 table.mt thead th{border-bottom:.6pt solid #333;font-weight:700}
 math{font-family:'KRMath','PSerif',math;font-size:1.02em}
 .mblk{margin:2mm 0 2.5mm;text-align:center;break-inside:avoid}.mblk math{display:block math}
+
+.qa{break-inside:avoid}
+table.mt th,table.mt td{word-break:keep-all}
