@@ -645,7 +645,7 @@ function viewHome(){
   <h1>${esc(M.title)}</h1><p class="sub">${esc(M.sub)}</p>
   ${M.guide?`<p class="note"><a href="guide.html" target="_blank" rel="noopener">처음이라면 「읽는 법」부터 →</a> 읽는 길과 화면·도구 사용법을 사진과 함께 안내합니다.</p>`:''}
   ${done<n?`<div class="keys"><p class="lbl">집필 중</p><p>${n}장 가운데 ${done}장의 본문이 쓰였습니다. 나머지 장은 물음과 핵심 요약, 앞뒤 장과의 연결이 먼저 채워져 있고, 본문은 부 단위로 이어서 씁니다.</p><div class="meter"><i style="width:${done/n*100}%"></i></div></div>`:''}
-  ${M.intro.map(x=>`<p class="lede">${x}</p>`).join('')}
+  ${M.intro.some(x=>x.startsWith('## '))?M.intro.map(x=>x.startsWith('## ')?`<h2 class="sh">${esc(x.slice(3))}</h2>`:x.startsWith('|')?tblHtml(x):`<p class="lede">${rich(x)}</p>`).join(''):M.intro.map(x=>`<p class="lede">${x}</p>`).join('')}
   ${DATA.engines.length?`<h2 class="sh">${esc(M.engn)}</h2>
   <p class="lede">${M.engines}</p>
   <div class="f3">${DATA.engines.map(([k,nm,d])=>`<div class="card"><h3>${esc(nm)}</h3><p>${esc(d)}</p></div>`).join('')}</div>`:''}
