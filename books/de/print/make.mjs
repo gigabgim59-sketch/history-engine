@@ -6,7 +6,7 @@
 import fs from 'fs';
 const SRC = process.argv[2] || 'dist/index.html';
 const s = fs.readFileSync(SRC, 'utf8');
-const D = JSON.parse(s.match(/const DATA=(.*?);\n/s)[1]);
+const D = JSON.parse(s.match(/const DATA=(.*?);\r?\n/s)[1]);
 const OV = fs.existsSync('print/meta.json') ? JSON.parse(fs.readFileSync('print/meta.json', 'utf8')) : {};
 const M = { ...(D.meta || {}), ...OV };
 const ST = fs.existsSync('print/state.json') ? JSON.parse(fs.readFileSync('print/state.json', 'utf8')) : {};

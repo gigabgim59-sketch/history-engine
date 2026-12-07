@@ -1,6 +1,6 @@
 // node tools/miss.mjs 1 20 : 장마다 at 없는 인물과 첫 문맥
 import fs from 'fs';
-const html=fs.readFileSync('dist/index.html','utf8');const D=JSON.parse(html.match(/const DATA=(.*?);\n/s)[1]);
+const html=fs.readFileSync('dist/index.html','utf8');const D=JSON.parse(html.match(/const DATA=(.*?);\r?\n/s)[1]);
 const PE=Object.fromEntries(D.people.map(p=>[p.id,p]));const [a,b]=process.argv.slice(2).map(Number);
 const B={};for(const f of fs.readdirSync('.').filter(f=>/^body_p\d[a-z]?\.mjs$/.test(f)))Object.assign(B,...Object.values(await import('../'+f)));
 for(const e of D.events){const n=+e.id.slice(1);if(n<a||n>b)continue;const s=JSON.stringify(B[e.id]).replace(/\[\[l\d\d\]\]/g,'');
