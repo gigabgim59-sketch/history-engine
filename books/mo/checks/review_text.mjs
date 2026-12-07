@@ -22,7 +22,7 @@ const LAB = {
 const E = Object.fromEntries(D.events.map(e => [e.id, e]));
 const P = Object.fromEntries(D.parts.map(p => [p.id, p]));
 const ref = t => String(t).replace(/\[\[(\w+)\]\]/g, (m, id) => E[id] ? `(${E[id].no}장)` : '');
-const ORDER = ['안내', '배경', '원인', '주체', '전개', '영향', '사관', '갈림', '오해', '말', '작품'];
+const ORDER = ['안내', '배경', '원인', '주체', '전개', '영향', '사관', '갈림', '오해', '분명', '말', '작품'];
 const chap = e => {
   const B = D.body[e.id] || {}; const p = P[e.p];
   let s = `\n## 제${e.no}장 ${e.t} (${e.id})\n- 부: ${p.no} ${p.t} · 연도: ${e.y}${e.kd ? ' · 종류: ' + e.kd : ''}\n- 요약: ${ref(e.s || '')}\n`;

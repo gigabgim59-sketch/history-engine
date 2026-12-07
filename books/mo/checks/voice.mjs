@@ -16,7 +16,8 @@ for(const e of D.events){const b=D.body[e.id];if(!b)continue;
     for(const s of p.split(/(?<=[다요]\.)\s+/)){const bare=stripQ(s);
       for(const w of EV)if(bare.includes(w)&&!CUE.test(s))rep.push(`${e.id} ${k}: 평가어 '${w}' — ${s.slice(0,70)}…`);}
     if(k==='갈림'&&!/\d{4}/.test(p)&&!NAMES.some(n=>p.includes(n)))rep.push(`${e.id} 갈림: 연도·학자 이름 없음 — ${p.slice(0,60)}…`);}}
-  for(const [k,v] of Object.entries(b))if(!['말','작품','사관',...NARR].includes(k))rep.push(`${e.id}: 알 수 없는 절 '${k}'`);}
+  for(const [q,a] of (b['분명']||[]))for(const s of String(a).split(/(?<=[다요]\.)\s+/)){const bare=stripQ(s);for(const w of EV)if(bare.includes(w)&&!CUE.test(s))rep.push(`${e.id} 분명: 평가어 '${w}' — ${s.slice(0,70)}…`);} // E-29: 장 끝 상자도 서술자 문장
+  for(const [k,v] of Object.entries(b))if(!['말','작품','사관','분명',...NARR].includes(k))rep.push(`${e.id}: 알 수 없는 절 '${k}'`);}
 for(const [id,n] of Object.entries(fcount))if(n>FMAX)fail.push(`${id}: 공식 ${n}회(기준 ${FMAX})`);
 const total=Object.values(fcount).reduce((a,b)=>a+b,0);
 console.log(`공식(${F.join('·')}) 전체 ${total}회, 장당 기준 초과 ${fail.length}장`);
